@@ -72,8 +72,8 @@ export default async function Home() {
                 ABOUT
               </h2>
               <p className="w-full max-w-md font-text">
-                I&apos;m Pascal. Mio Mideal is my label. The we is for you, if
-                you want in.
+                I&apos;m Ras. Mio Mideal is my label. The we is for you, if you
+                want in.
               </p>
             </div>
             <SponsorSpot placement="ABOUT_SIDECAR" variant="sidecar" />
