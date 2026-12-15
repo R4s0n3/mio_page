@@ -4,11 +4,11 @@ export const contactRouter = createTRPCRouter({
   getCreators: publicProcedure.query(async ({ ctx }) => {
     const contacts = await ctx.db.contactLinks.findMany({
       where: {
-        OR: [
-          { user: { email: "pascal@miomideal.com", role: "ADMIO" } },
-          { user: { email: "heinachim@gmx.de", role: "ADMIO" } },
-        ],
-        user: { deletedAt: null },
+        user: {
+          email: "pascal@miomideal.com",
+          role: "ADMIO",
+          deletedAt: null,
+        },
       },
       include: {
         user: {
