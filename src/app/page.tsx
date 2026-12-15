@@ -72,11 +72,8 @@ export default async function Home() {
                 ABOUT
               </h2>
               <p className="w-full max-w-md font-text">
-                Innovation is our craft. Through creativity and collaboration,
-                we shape ideas into experiences that inspire, engage, and
-                already make a difference in real-world scenarios. Every project
-                reflects our commitment to bold thinking, meticulous design, and
-                a genuine passion for creating meaningful impact.
+                I&apos;m Ras. Mio Mideal is my label. The we is for you, if you
+                want in.
               </p>
             </div>
             <SponsorSpot placement="ABOUT_SIDECAR" variant="sidecar" />
