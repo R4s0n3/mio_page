@@ -72,8 +72,11 @@ export default async function Home() {
                 ABOUT
               </h2>
               <p className="w-full max-w-md font-text">
-                I&apos;m Ras. Mio Mideal is my label. The we is for you, if you
-                want in.
+                Innovation is my craft. Through creativity and curiosity, I
+                shape ideas into experiences that inspire, engage, and already
+                make a difference in real-world scenarios. Every project
+                reflects my commitment to bold thinking, meticulous design, and
+                a genuine passion for creating meaningful impact.
               </p>
             </div>
             <SponsorSpot placement="ABOUT_SIDECAR" variant="sidecar" />
