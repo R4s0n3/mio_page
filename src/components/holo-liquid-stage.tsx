@@ -8,11 +8,18 @@ void main() {
   gl_Position = vec4(aPos, 0.0, 1.0);
 }`;
 
+const GLYPHS = " .:-+=*#%@";
+const CELL_CSS = 11;
+
 const FRAG = `#version 300 es
 precision highp float;
 uniform vec2 uRes;
 uniform float uTime;
 uniform vec2 uMouse;
+uniform float uDpr;
+uniform float uCell;
+uniform float uWake;
+uniform sampler2D uAtlas;
 out vec4 fragColor;
 
 float hash(vec2 p) {
@@ -54,46 +61,77 @@ float heightField(vec2 p, float t) {
 }
 
 void main() {
-  vec2 uv = gl_FragCoord.xy / uRes;
-  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-  p += (uMouse - 0.5) * 0.18;
+  float cell = max(uCell * uDpr, 1.0);
+  vec2 cellId = floor(gl_FragCoord.xy / cell);
+  vec2 cellUv = fract(gl_FragCoord.xy / cell);
+  vec2 cellCenter = (cellId + 0.5) * cell;
+
+  vec2 p = (cellCenter - 0.5 * uRes) / uRes.y;
+  vec2 mouseP = (uMouse * uRes - 0.5 * uRes) / uRes.y;
   float t = uTime;
 
-  float h = heightField(p * 1.55, t);
-  float hx = heightField((p + vec2(0.012, 0.0)) * 1.55, t);
-  float hy = heightField((p + vec2(0.0, 0.012)) * 1.55, t);
-  vec3 n = normalize(vec3((h - hx) * 18.0, (h - hy) * 18.0, 0.22));
+  vec2 flow = vec2(
+    fbm(p * 1.2 + vec2(t * 0.12, -t * 0.08)),
+    fbm(p.yx * 1.2 + vec2(-t * 0.09, t * 0.11))
+  ) - 0.5;
+  vec2 advected = p * 1.05 + flow * 0.55;
 
-  vec3 light = normalize(vec3((uMouse.x - 0.5) * 1.4, (uMouse.y - 0.5) * 1.1, 0.72));
-  vec3 view = vec3(0.0, 0.0, 1.0);
-  vec3 halfV = normalize(light + view);
-  float ndl = max(dot(n, light), 0.0);
-  float spec = pow(max(dot(n, halfV), 0.0), 140.0);
-  float specWide = pow(max(dot(n, halfV), 0.0), 28.0);
-  float ridge = pow(clamp(length(n.xy) * 0.55, 0.0, 1.0), 2.2);
-  float fres = pow(1.0 - max(dot(n, view), 0.0), 3.0);
+  float dist = length(p - mouseP);
+  float ripple = sin(dist * 22.0 - t * 5.0) * exp(-dist * 3.2) * uWake;
+  float h = heightField(advected, t) + ripple * 0.22;
+
+  float hx = heightField(advected + vec2(0.02, 0.0), t);
+  float hy = heightField(advected + vec2(0.0, 0.02), t);
+  vec3 n = normalize(vec3((h - hx) * 16.0, (h - hy) * 16.0, 0.28));
+  vec3 light = normalize(vec3((uMouse.x - 0.5) * 1.2, (uMouse.y - 0.5) * 0.9, 0.78));
+  float spec = pow(max(dot(n, normalize(light + vec3(0.0, 0.0, 1.0))), 0.0), 48.0);
+  float ridge = clamp(length(n.xy) * 0.7, 0.0, 1.0);
+
+  float swell = smoothstep(0.26, 0.74, h);
+  float density = clamp(swell * 0.7 + ridge * 0.16 + spec * 0.5 + abs(ripple) * 0.2, 0.0, 0.999);
+  float glyphCount = 10.0;
+  float idx = floor(density * glyphCount);
+  vec2 atlasUv = vec2((idx + cellUv.x) / glyphCount, cellUv.y);
+  float glyph = texture(uAtlas, atlasUv).r;
 
   vec3 obsidian = vec3(0.020, 0.020, 0.027);
-  vec3 shadow = vec3(0.118, 0.039, 0.235);
-  vec3 fold = vec3(0.298, 0.114, 0.584);
+  vec3 deep = vec3(0.180, 0.063, 0.396);
+  vec3 violet = vec3(0.357, 0.129, 0.714);
   vec3 era = vec3(0.545, 0.361, 0.965);
   vec3 lavender = vec3(0.769, 0.710, 0.992);
-  vec3 chrome = vec3(0.961, 0.953, 1.0);
+  vec3 crest = vec3(1.0);
 
-  vec3 col = mix(obsidian, shadow, smoothstep(0.28, 0.48, h));
-  col = mix(col, fold, smoothstep(0.46, 0.62, h) * 0.85);
-  col = mix(col, era, smoothstep(0.58, 0.78, h) * (0.25 + 0.75 * ndl));
-  col = mix(col, lavender, fres * 0.28 + ridge * 0.22);
-  col += chrome * spec * 1.8;
-  col += lavender * specWide * 0.22;
-  col = mix(col, chrome, smoothstep(0.92, 1.0, spec + ridge * 0.15));
+  vec3 ink = deep;
+  if (idx >= 7.0) ink = mix(lavender, crest, clamp(spec * 1.4 + swell * 0.35, 0.0, 1.0));
+  else if (idx >= 4.0) ink = era;
+  else if (idx >= 1.0) ink = mix(deep, violet, (idx - 1.0) / 3.0);
 
+  vec3 col = mix(obsidian, ink, glyph);
   fragColor = vec4(col, 1.0);
 }`;
 
+function createAtlas() {
+  const cell = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = cell * GLYPHS.length;
+  canvas.height = cell;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#fff";
+  ctx.font = `700 ${Math.round(cell * 0.92)}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  for (let i = 0; i < GLYPHS.length; i++) {
+    const glyph = GLYPHS[i] ?? " ";
+    ctx.fillText(glyph, i * cell + cell / 2, cell / 2 + 1);
+  }
+  return canvas;
+}
+
 function slatCount(width: number) {
-  if (width < 420) return 4;
-  if (width < 640) return 5;
+  if (width < 640) return 4;
   if (width < 1024) return 6;
   return 8;
 }
@@ -172,12 +210,41 @@ export default function HoloLiquidStage() {
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.useProgram(program);
 
+    const atlasCanvas = createAtlas();
+    if (!atlasCanvas) {
+      setWebgl(false);
+      return;
+    }
+    const texture = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.RGBA,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      atlasCanvas,
+    );
+
     const uRes = gl.getUniformLocation(program, "uRes");
     const uTime = gl.getUniformLocation(program, "uTime");
     const uMouse = gl.getUniformLocation(program, "uMouse");
+    const uDpr = gl.getUniformLocation(program, "uDpr");
+    const uCell = gl.getUniformLocation(program, "uCell");
+    const uWake = gl.getUniformLocation(program, "uWake");
+    const uAtlas = gl.getUniformLocation(program, "uAtlas");
+    gl.uniform1i(uAtlas, 0);
 
     const mouse = { x: 0.5, y: 0.5 };
     const target = { x: 0.5, y: 0.5 };
+    let wake = 0;
+    let dpr = 1;
     let frame = 0;
     let running = false;
     let visible = true;
@@ -185,7 +252,7 @@ export default function HoloLiquidStage() {
 
     const resize = () => {
       const rect = stage.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       const width = Math.max(1, Math.round(rect.width * dpr));
       const height = Math.max(1, Math.round(rect.height * dpr));
       if (canvas.width !== width || canvas.height !== height) {
@@ -200,11 +267,18 @@ export default function HoloLiquidStage() {
     };
 
     const draw = (now: number) => {
-      mouse.x += (target.x - mouse.x) * 0.06;
-      mouse.y += (target.y - mouse.y) * 0.06;
+      const prevX = mouse.x;
+      const prevY = mouse.y;
+      mouse.x += (target.x - mouse.x) * 0.08;
+      mouse.y += (target.y - mouse.y) * 0.08;
+      const speed = Math.hypot(mouse.x - prevX, mouse.y - prevY);
+      wake = Math.min(1, wake * 0.92 + speed * 8);
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, reduceMotion ? 1.6 : (now - start) / 1000);
       gl.uniform2f(uMouse, mouse.x, 1 - mouse.y);
+      gl.uniform1f(uDpr, dpr);
+      gl.uniform1f(uCell, CELL_CSS);
+      gl.uniform1f(uWake, reduceMotion ? 0 : wake);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
@@ -287,6 +361,7 @@ export default function HoloLiquidStage() {
       gl.deleteShader(vs);
       gl.deleteShader(fs);
       gl.deleteBuffer(buffer);
+      gl.deleteTexture(texture);
     };
   }, []);
 
