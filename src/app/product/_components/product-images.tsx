@@ -37,7 +37,18 @@ export default function ProductImages({
   return (
     <div className="flex w-full min-w-0 max-w-full flex-col gap-2">
       <div
-        className="group relative aspect-square overflow-hidden rounded-card border border-mio-border bg-mio-surface-1"
+        className="holo-foil group relative aspect-square overflow-hidden rounded-card border border-mio-border bg-mio-surface-1 transition-colors duration-mio"
+        onPointerMove={(event) => {
+          const rect = event.currentTarget.getBoundingClientRect();
+          event.currentTarget.style.setProperty(
+            "--holo-x",
+            `${((event.clientX - rect.left) / rect.width) * 100}%`,
+          );
+          event.currentTarget.style.setProperty(
+            "--holo-y",
+            `${((event.clientY - rect.top) / rect.height) * 100}%`,
+          );
+        }}
         {...(multi
           ? {
               "aria-label": `${name} photos`,

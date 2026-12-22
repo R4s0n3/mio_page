@@ -150,7 +150,22 @@
   }
 
   .mio-hairline {
-    @apply h-px w-full bg-mio-border;
+    @apply relative h-px w-full bg-mio-border;
+  }
+
+  .mio-hairline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 1px;
+    width: 3rem;
+    background: oklch(0.65 0.22 293 / 0.7);
+  }
+
+  .font-headline {
+    font-weight: 400;
+    font-synthesis: none;
   }
 
   .mio-card {
@@ -331,6 +346,16 @@
   .holo-foil:hover::after {
     opacity: 1;
   }
+}
+
+.holo-foil:focus-visible,
+.holo-foil:focus-within {
+  border-color: oklch(0.65 0.22 293 / 0.45);
+}
+
+.holo-foil:focus-visible::after,
+.holo-foil:focus-within::after {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

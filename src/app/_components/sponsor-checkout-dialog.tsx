@@ -159,7 +159,7 @@ export default function SponsorCheckoutDialog({
               MAKE THE SPOT YOURS.
             </h2>
             {isFixed && (
-              <p className="mt-2 max-w-md font-text text-sm normal-case tracking-normal text-mio-ink-muted">
+              <p className="mt-2 max-w-md font-text text-sm normal-case tracking-normal tabular-nums text-mio-ink-muted">
                 {formatSponsorPrice(slot.basePrice)} once for {termDays} days.
                 The spot stays yours until then and cannot be outbid.
               </p>
@@ -179,7 +179,7 @@ export default function SponsorCheckoutDialog({
         <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-[0.85fr_1.15fr]">
           <div className="flex flex-col gap-3">
             <button
-              className="flex min-h-60 flex-col items-center justify-center gap-3 rounded-card border border-dashed border-mio-border-strong bg-mio-bg p-5 text-center transition-colors duration-mio hover:border-mio-accent"
+              className="holo-foil flex min-h-60 flex-col items-center justify-center gap-3 rounded-card border border-dashed border-mio-border-strong bg-mio-bg p-5 text-center transition-colors duration-mio"
               onClick={() => uploadRef.current?.click()}
               onDragOver={(event) => event.preventDefault()}
               onDrop={handleDrop}
@@ -348,7 +348,7 @@ export default function SponsorCheckoutDialog({
               </p>
             )}
             <button
-              className="mio-btn-primary mt-auto w-full py-3.5 text-lg disabled:cursor-wait disabled:opacity-60"
+              className="mio-btn-primary mt-auto w-full py-3.5 text-lg tabular-nums disabled:cursor-wait disabled:opacity-60"
               disabled={isSubmitting}
               type="submit"
             >

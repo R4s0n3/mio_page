@@ -1,6 +1,7 @@
 "use client";
 
 import LoadingSpinner from "@/app/_components/loading-spinner";
+import SectionHeading from "@/app/_components/section-heading";
 import { cartUtils, type CartItem } from "@/utils/cart";
 import {
   checkoutErrorResponseSchema,
@@ -92,10 +93,10 @@ export default function CartPage() {
       <main className="mio-page justify-center">
         <section className="container size-full px-4 py-8">
           <div className="mx-auto max-w-4xl text-center">
-            <h1 className="mb-8 font-headline text-4xl text-mio-ink lg:text-5xl">
-              Your Cart
-            </h1>
-            <div className="rounded-card border border-mio-border bg-mio-surface-1 p-12">
+            <div className="mb-8 text-left">
+              <SectionHeading as="h1" index="03" kicker="Shop" title="CART" />
+            </div>
+            <div className="holo-foil rounded-card border border-mio-border bg-mio-surface-1 p-12">
               <h2 className="mb-4 font-subhead text-2xl text-mio-ink">
                 Your cart is empty
               </h2>
@@ -122,16 +123,19 @@ export default function CartPage() {
     <main className="mio-page justify-center gap-2">
       <section className="container flex size-full flex-col items-center justify-center gap-2 px-4 py-8">
         <div className="mx-auto w-full max-w-4xl">
-          <h1 className="mb-8 font-headline text-4xl text-mio-ink lg:text-5xl">
-            Your Cart ({totalItems} {totalItems === 1 ? "item" : "items"})
-          </h1>
+          <div className="mb-8">
+            <SectionHeading as="h1" index="03" kicker="Shop" title="CART" />
+            <p className="mt-3 font-text text-sm tabular-nums text-mio-ink-muted">
+              {totalItems} {totalItems === 1 ? "item" : "items"}
+            </p>
+          </div>
 
           <div className="grid gap-8 lg:grid-cols-3">
             <div className="space-y-4 lg:col-span-2">
               {cart.items.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-card border border-mio-border bg-mio-surface-1 p-4"
+                  className="holo-foil rounded-card border border-mio-border bg-mio-surface-1 p-4 transition-colors duration-mio"
                 >
                   <div className="flex gap-4">
                     <CartItemImage item={item} />
@@ -188,7 +192,7 @@ export default function CartPage() {
             </div>
 
             <div className="lg:col-span-1">
-              <div className="rounded-card border border-mio-border bg-mio-surface-1 p-6">
+              <div className="holo-foil rounded-card border border-mio-border bg-mio-surface-1 p-6 transition-colors duration-mio">
                 <h2 className="mb-4 font-subhead text-mio-ink">
                   Order Summary
                 </h2>

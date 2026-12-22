@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import AsciiAccent from "./ascii-accent";
+import TechGrid from "./tech-grid";
+
 const socialLinks: SocialListItem[] = [
   {
     id: "discord",
@@ -33,11 +36,19 @@ const legalLinks = [
 
 export default function Footer() {
   return (
-    <footer className="flex w-full items-center justify-center gap-8 border-t border-mio-border bg-mio-bg p-8 font-text text-mio-ink">
-      <div className="container flex flex-col items-center justify-center gap-8">
-        <h5 className="w-full text-center font-subhead text-2xl uppercase tracking-wide text-mio-ink">
-          Come hang with us!
-        </h5>
+    <footer className="relative flex w-full items-center justify-center overflow-hidden border-t border-mio-border bg-mio-bg p-8 font-text text-mio-ink">
+      <TechGrid />
+      <div className="container relative flex flex-col items-center justify-center gap-8">
+        <AsciiAccent />
+        <div className="flex w-full flex-col gap-3">
+          <p className="mio-kicker text-center">04 / Studio</p>
+          <h5 className="w-full text-center font-headline text-4xl uppercase leading-none text-mio-ink">
+            Come hang with us!
+          </h5>
+          <div className="relative h-px w-full bg-mio-border">
+            <span className="absolute left-1/2 top-0 h-px w-12 -translate-x-1/2 bg-[oklch(0.65_0.22_293_/_0.7)]" />
+          </div>
+        </div>
         <div className="flex w-full items-center justify-center gap-4">
           {socialLinks.map((link) => (
             <Link key={link.id} href={link.link}>

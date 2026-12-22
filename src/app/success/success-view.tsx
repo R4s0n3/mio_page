@@ -61,9 +61,11 @@ export default function SuccessView({ validation }: SuccessViewProps) {
           <div className="mb-6 font-headline text-6xl text-mio-accent">
             {content.icon}
           </div>
-          <h1 className="mb-6 font-headline text-4xl text-mio-ink lg:text-5xl">
+          <p className="mio-kicker mb-3">03 / Shop</p>
+          <h1 className="mb-4 font-headline text-4xl leading-none text-mio-ink lg:text-5xl">
             {content.title}
           </h1>
+          <div className="mio-hairline mb-6" />
 
           <div className="mb-8 rounded-card border border-mio-border bg-mio-surface-1 p-6">
             <h2 className="mb-4 font-subhead text-2xl text-mio-ink">

@@ -41,7 +41,7 @@ export default async function Home() {
         <TappenUpdate />
         <section
           id="projects"
-          className="container flex flex-col gap-8 px-4 py-8"
+          className="container flex scroll-mt-24 flex-col gap-8 px-4 py-8"
         >
           <div className="grid items-start gap-8 lg:grid-cols-[1fr_21rem]">
             <div className="flex flex-col gap-6">
@@ -68,23 +68,27 @@ export default async function Home() {
             View all projects
           </Link>
         </section>
-        <section id="about" className="container flex flex-col gap-8 px-4 py-8">
-          <div className="grid items-start gap-10 lg:grid-cols-[1fr_22rem]">
+        <section
+          id="about"
+          className="container relative flex scroll-mt-24 flex-col gap-8 overflow-hidden px-4 py-8"
+        >
+          <TechGrid />
+          <div className="relative grid items-start gap-10 lg:grid-cols-[1fr_22rem]">
             <div className="flex flex-col gap-6">
               <SectionHeading index="02" kicker="Studio" title="ABOUT" />
               <p className="w-full max-w-md font-text leading-7 text-mio-ink-muted">
-                Innovation is my craft. Through creativity and curiosity, I
-                shape ideas into experiences that inspire, engage, and already
-                make a difference in real-world scenarios. Every project
-                reflects my commitment to bold thinking, meticulous design, and
-                a genuine passion for creating meaningful impact.
+                I&apos;m Ras. Mio Mideal is my label. The we is for you, if you
+                want in.
               </p>
             </div>
             <SponsorSpot placement="ABOUT_SIDECAR" variant="sidecar" />
           </div>
           <CreatorSection />
         </section>
-        <section id="merch" className="container flex flex-col gap-8 px-4 py-8">
+        <section
+          id="merch"
+          className="container flex scroll-mt-24 flex-col gap-8 px-4 py-8"
+        >
           <SectionHeading index="03" kicker="Shop" title="MERCH" />
           <p className="w-full max-w-md font-text leading-7 text-mio-ink-muted">
             This isn&#39;t really about merch. It&#39;s about that thin layer

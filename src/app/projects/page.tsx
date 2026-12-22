@@ -1,7 +1,9 @@
 import { HydrateClient } from "@/trpc/server";
 import { pageMetadata } from "@/utils/site-metadata";
 import ProjectsPageView from "./projects-page-view";
+import AsciiAccent from "../_components/ascii-accent";
 import SectionHeading from "../_components/section-heading";
+import TechGrid from "../_components/tech-grid";
 
 export const metadata = pageMetadata({
   title: "Projects",
@@ -14,8 +16,10 @@ export default async function ProjectsPage() {
   return (
     <HydrateClient>
       <main className="mio-page py-20">
-        <section className="container flex flex-col gap-8 px-4 pt-16">
-          <div className="flex flex-col gap-4">
+        <section className="container relative flex flex-col gap-8 overflow-hidden px-4 pt-16">
+          <TechGrid />
+          <div className="relative flex flex-col gap-4">
+            <AsciiAccent />
             <SectionHeading
               as="h1"
               index="01"

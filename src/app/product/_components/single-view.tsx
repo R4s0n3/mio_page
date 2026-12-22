@@ -77,9 +77,11 @@ export default function SingleView({ pid }: { pid?: string }) {
       <div className="mx-auto grid w-full min-w-0 max-w-6xl gap-8 lg:grid-cols-2">
         <ProductImages name={name} images={images} />
         <div className="flex flex-col gap-6">
-          <h1 className="font-headline text-4xl text-mio-ink lg:text-6xl">
+          <p className="mio-kicker">03 / Shop</p>
+          <h1 className="font-headline text-4xl leading-none text-mio-ink lg:text-6xl">
             {name}
           </h1>
+          <div className="mio-hairline" />
 
           {type && (
             <div className="inline-flex items-center gap-2">

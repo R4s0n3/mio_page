@@ -41,9 +41,11 @@ export default async function OrderStatusPage({
     return (
       <main className="flex size-full min-h-screen items-center justify-center bg-mio-bg px-4">
         <section className="max-w-xl rounded-card border border-mio-border bg-mio-surface-1 p-8 text-center">
-          <h1 className="mb-4 font-headline text-4xl text-mio-ink">
+          <p className="mio-kicker mb-3">03 / Shop</p>
+          <h1 className="mb-4 font-headline text-4xl leading-none text-mio-ink">
             Order link invalid
           </h1>
+          <div className="mio-hairline mb-6" />
           <p className="mb-6 text-mio-ink-muted">
             This order status link is missing, expired, or could not be
             verified.
@@ -65,10 +67,12 @@ export default async function OrderStatusPage({
     <main className="flex size-full min-h-screen items-center justify-center bg-mio-bg px-4 py-16">
       <section className="w-full max-w-3xl rounded-card border border-mio-border bg-mio-surface-1 p-6">
         <div className="mb-8">
-          <h1 className="mb-3 font-headline text-4xl text-mio-ink">
+          <p className="mio-kicker mb-3">03 / Shop</p>
+          <h1 className="mb-3 font-headline text-4xl leading-none text-mio-ink">
             Order Status
           </h1>
-          <p className="text-sm text-mio-ink-whisper">
+          <div className="mio-hairline mb-3" />
+          <p className="text-sm tabular-nums text-mio-ink-whisper">
             Order {order.id.slice(0, 8)}
           </p>
         </div>
@@ -102,7 +106,7 @@ export default async function OrderStatusPage({
                   <p className="font-subhead text-mio-ink">
                     {item.product.name}
                   </p>
-                  <p className="text-sm text-mio-ink-muted">
+                  <p className="text-sm tabular-nums text-mio-ink-muted">
                     Qty {item.qty}
                     {item.size ? ` - Size ${item.size}` : ""}
                   </p>

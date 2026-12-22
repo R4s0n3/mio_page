@@ -24,7 +24,9 @@ export default function SectionHeading({
       >
         {title}
       </Tag>
-      <div className="mio-hairline" />
+      <div className="relative h-px w-full bg-mio-border">
+        <span className="absolute left-0 top-0 h-px w-12 bg-[oklch(0.65_0.22_293_/_0.7)]" />
+      </div>
     </div>
   );
 }

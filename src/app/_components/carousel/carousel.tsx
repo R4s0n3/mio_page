@@ -49,8 +49,19 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
         <div className="embla__container">
           {slides.map((slide) => (
             <div
-              className="embla__slide group relative aspect-video min-w-0 flex-shrink-0 flex-grow-0 basis-full transform-gpu cursor-pointer overflow-hidden rounded-card border border-mio-border bg-mio-surface-1 text-mio-ink transition-colors duration-mio hover:border-mio-accent lg:basis-3/4"
+              className="embla__slide holo-foil group relative aspect-video min-w-0 flex-shrink-0 flex-grow-0 basis-full transform-gpu cursor-pointer overflow-hidden rounded-card border border-mio-border bg-mio-surface-1 text-mio-ink transition-colors duration-mio lg:basis-3/4"
               key={slide.id}
+              onPointerMove={(event) => {
+                const rect = event.currentTarget.getBoundingClientRect();
+                event.currentTarget.style.setProperty(
+                  "--holo-x",
+                  `${((event.clientX - rect.left) / rect.width) * 100}%`,
+                );
+                event.currentTarget.style.setProperty(
+                  "--holo-y",
+                  `${((event.clientY - rect.top) / rect.height) * 100}%`,
+                );
+              }}
             >
               <div className="absolute z-20 size-full overflow-hidden">
                 <FallbackImage

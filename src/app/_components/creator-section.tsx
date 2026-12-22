@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import FallbackImage from "./fallback-image";
+import HoloFoil from "./holo-foil";
 import { api } from "@/trpc/react";
 import LoadingSpinner from "./loading-spinner";
 
@@ -53,7 +54,7 @@ function CreatorsItem(props: CreatorsItemProps) {
   const { item } = props;
 
   return (
-    <div className="group relative flex flex-1 flex-wrap gap-8 rounded-card border border-mio-border bg-mio-surface-1 p-8 font-subhead text-2xl text-mio-ink">
+    <HoloFoil className="group relative flex flex-1 flex-wrap gap-8 rounded-card border border-mio-border bg-mio-surface-1 p-8 font-subhead text-2xl text-mio-ink transition-colors duration-mio">
       <div className="flex flex-1 flex-col gap-8">
         <h2 className="font-headline text-6xl md:text-9xl">{item.name}</h2>
         <h5 className="text-mio-ink-muted">{item.title}</h5>
@@ -90,6 +91,6 @@ function CreatorsItem(props: CreatorsItemProps) {
           );
         })}
       </div>
-    </div>
+    </HoloFoil>
   );
 }

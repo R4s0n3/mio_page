@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { db } from "@/server/db";
 import { HydrateClient } from "@/trpc/server";
 import { pageMetadata } from "@/utils/site-metadata";
+import AsciiAccent from "@/app/_components/ascii-accent";
 import SingleView from "../_components/single-view";
 
 function summarize(text: string) {
@@ -55,7 +56,10 @@ export default async function ProductView({
 
   return (
     <HydrateClient>
-      <main className="mio-page mt-4 gap-16 p-2 py-20 lg:p-8">
+      <main className="mio-page mt-4 gap-8 p-2 py-20 lg:p-8">
+        <div className="container px-4">
+          <AsciiAccent />
+        </div>
         <SingleView pid={pid} />
       </main>
     </HydrateClient>

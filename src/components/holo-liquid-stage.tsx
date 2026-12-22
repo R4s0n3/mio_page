@@ -19,6 +19,7 @@ uniform vec2 uMouse;
 uniform float uDpr;
 uniform float uCell;
 uniform float uWake;
+uniform float uQuiet;
 uniform sampler2D uAtlas;
 out vec4 fragColor;
 
@@ -107,6 +108,7 @@ void main() {
   else if (idx >= 1.0) ink = mix(deep, violet, (idx - 1.0) / 3.0);
 
   vec3 col = mix(obsidian, ink, glyph);
+  col = mix(obsidian, col, 1.0 - uQuiet * 0.42);
   fragColor = vec4(col, 1.0);
 }`;
 
@@ -148,7 +150,12 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string) {
   return shader;
 }
 
-export default function HoloLiquidStage() {
+export default function HoloLiquidStage({
+  variant = "hero",
+}: {
+  variant?: "hero" | "ribbon";
+}) {
+  const ribbon = variant === "ribbon";
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [webgl, setWebgl] = useState(true);
@@ -238,6 +245,7 @@ export default function HoloLiquidStage() {
     const uDpr = gl.getUniformLocation(program, "uDpr");
     const uCell = gl.getUniformLocation(program, "uCell");
     const uWake = gl.getUniformLocation(program, "uWake");
+    const uQuiet = gl.getUniformLocation(program, "uQuiet");
     const uAtlas = gl.getUniformLocation(program, "uAtlas");
     gl.uniform1i(uAtlas, 0);
 
@@ -277,8 +285,9 @@ export default function HoloLiquidStage() {
       gl.uniform1f(uTime, reduceMotion ? 1.6 : (now - start) / 1000);
       gl.uniform2f(uMouse, mouse.x, 1 - mouse.y);
       gl.uniform1f(uDpr, dpr);
-      gl.uniform1f(uCell, CELL_CSS);
+      gl.uniform1f(uCell, ribbon ? 9 : CELL_CSS);
       gl.uniform1f(uWake, reduceMotion ? 0 : wake);
+      gl.uniform1f(uQuiet, ribbon ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
@@ -363,69 +372,80 @@ export default function HoloLiquidStage() {
       gl.deleteBuffer(buffer);
       gl.deleteTexture(texture);
     };
-  }, []);
+  }, [ribbon]);
 
   return (
     <div
       ref={stageRef}
-      className="holo-stage relative mx-auto h-[220px] w-full max-w-5xl sm:h-[260px] md:h-[300px]"
+      className={
+        ribbon
+          ? "holo-stage relative h-10 w-full overflow-hidden rounded-card border border-mio-border sm:h-12"
+          : "holo-stage relative mx-auto h-[220px] w-full max-w-5xl sm:h-[260px] md:h-[300px]"
+      }
       aria-hidden
     >
       {webgl ? (
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+        <canvas
+          ref={canvasRef}
+          className={`absolute inset-0 h-full w-full ${ribbon ? "opacity-70" : ""}`}
+        />
       ) : (
         <div className="holo-fallback absolute inset-0" />
       )}
-      <svg className="pointer-events-none absolute inset-0 h-full w-full">
-        <defs>
-          <mask id="holo-slat-mask">
-            <rect width="100%" height="100%" fill="white" />
-            {Array.from({ length: slats }, (_, index) => {
-              const gap = 10;
-              const width =
-                stageSize.width > 0
-                  ? (stageSize.width - gap * (slats - 1)) / slats
-                  : 0;
-              return (
-                <rect
-                  key={index}
-                  x={index * (width + gap)}
-                  y="0"
-                  width={width}
-                  height={stageSize.height || "100%"}
-                  rx="12"
-                  ry="12"
-                  fill="black"
-                />
-              );
-            })}
-          </mask>
-        </defs>
-        <rect
-          width="100%"
-          height="100%"
-          fill="var(--mio-bg)"
-          mask="url(#holo-slat-mask)"
-        />
-      </svg>
-      <div
-        className="pointer-events-none absolute inset-0 grid h-full"
-        style={{
-          gridTemplateColumns: `repeat(${slats}, minmax(0, 1fr))`,
-          gap: "10px",
-        }}
-      >
-        {Array.from({ length: slats }, (_, index) => (
+      {ribbon ? null : (
+        <>
+          <svg className="pointer-events-none absolute inset-0 h-full w-full">
+            <defs>
+              <mask id="holo-slat-mask">
+                <rect width="100%" height="100%" fill="white" />
+                {Array.from({ length: slats }, (_, index) => {
+                  const gap = 10;
+                  const width =
+                    stageSize.width > 0
+                      ? (stageSize.width - gap * (slats - 1)) / slats
+                      : 0;
+                  return (
+                    <rect
+                      key={index}
+                      x={index * (width + gap)}
+                      y="0"
+                      width={width}
+                      height={stageSize.height || "100%"}
+                      rx="12"
+                      ry="12"
+                      fill="black"
+                    />
+                  );
+                })}
+              </mask>
+            </defs>
+            <rect
+              width="100%"
+              height="100%"
+              fill="var(--mio-bg)"
+              mask="url(#holo-slat-mask)"
+            />
+          </svg>
           <div
-            key={index}
-            className={`rounded-xl border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] transition-[border-color,box-shadow] duration-mio ${
-              hotSlat === index
-                ? "border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.38)]"
-                : ""
-            }`}
-          />
-        ))}
-      </div>
+            className="pointer-events-none absolute inset-0 grid h-full"
+            style={{
+              gridTemplateColumns: `repeat(${slats}, minmax(0, 1fr))`,
+              gap: "10px",
+            }}
+          >
+            {Array.from({ length: slats }, (_, index) => (
+              <div
+                key={index}
+                className={`rounded-xl border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] transition-[border-color,box-shadow] duration-mio ${
+                  hotSlat === index
+                    ? "border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.38)]"
+                    : ""
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
