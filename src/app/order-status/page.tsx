@@ -39,19 +39,18 @@ export default async function OrderStatusPage({
 
   if (!order) {
     return (
-      <main className="flex size-full min-h-screen items-center justify-center bg-primary-900 px-4">
-        <section className="max-w-xl rounded-lg border border-secondary-800/20 bg-surface-100 p-8 text-center">
-          <h1 className="gradient-text mb-4 font-headline text-4xl">
+      <main className="flex size-full min-h-screen items-center justify-center bg-mio-bg px-4">
+        <section className="max-w-xl rounded-card border border-mio-border bg-mio-surface-1 p-8 text-center">
+          <p className="mio-kicker mb-3">03 / Shop</p>
+          <h1 className="mb-4 font-headline text-4xl leading-none text-mio-ink">
             Order link invalid
           </h1>
-          <p className="mb-6 text-body">
+          <div className="mio-hairline mb-6" />
+          <p className="mb-6 text-mio-ink-muted">
             This order status link is missing, expired, or could not be
             verified.
           </p>
-          <Link
-            href="/#merch"
-            className="inline-flex rounded-lg bg-accent px-6 py-3 font-subhead text-primary-900 transition-colors duration-200 hover:bg-accent/80"
-          >
+          <Link href="/#merch" className="mio-btn-primary">
             Continue Shopping
           </Link>
         </section>
@@ -65,50 +64,54 @@ export default async function OrderStatusPage({
   );
 
   return (
-    <main className="flex size-full min-h-screen items-center justify-center bg-primary-900 px-4 py-16">
-      <section className="w-full max-w-3xl rounded-lg border border-secondary-800/20 bg-surface-100 p-6">
+    <main className="flex size-full min-h-screen items-center justify-center bg-mio-bg px-4 py-16">
+      <section className="w-full max-w-3xl rounded-card border border-mio-border bg-mio-surface-1 p-6">
         <div className="mb-8">
-          <h1 className="gradient-text mb-3 font-headline text-4xl">
+          <p className="mio-kicker mb-3">03 / Shop</p>
+          <h1 className="mb-3 font-headline text-4xl leading-none text-mio-ink">
             Order Status
           </h1>
-          <p className="text-sm text-body/70">Order {order.id.slice(0, 8)}</p>
+          <div className="mio-hairline mb-3" />
+          <p className="text-sm tabular-nums text-mio-ink-whisper">
+            Order {order.id.slice(0, 8)}
+          </p>
         </div>
 
         <div className="mb-8 grid gap-4 sm:grid-cols-2">
           <div>
-            <p className="font-subhead text-xs uppercase text-headings/60">
+            <p className="font-text text-xs uppercase tracking-wide text-mio-ink-whisper">
               Status
             </p>
-            <p className="font-subhead text-2xl text-headings">
-              {order.status}
-            </p>
+            <p className="font-subhead text-2xl text-mio-ink">{order.status}</p>
           </div>
           <div>
-            <p className="font-subhead text-xs uppercase text-headings/60">
+            <p className="font-text text-xs uppercase tracking-wide text-mio-ink-whisper">
               Updated
             </p>
-            <p className="text-body">{order.updatedAt.toLocaleString()}</p>
+            <p className="text-mio-ink-muted">
+              {order.updatedAt.toLocaleString()}
+            </p>
           </div>
         </div>
 
         <div className="mb-8">
-          <h2 className="mb-4 font-subhead text-xl text-headings">Items</h2>
+          <h2 className="mb-4 font-subhead text-xl text-mio-ink">Items</h2>
           <div className="space-y-3">
             {order.items.map((item) => (
               <div
                 key={item.id}
-                className="flex items-start justify-between gap-4 border-b border-secondary-800/20 pb-3"
+                className="flex items-start justify-between gap-4 border-b border-mio-border pb-3"
               >
                 <div>
-                  <p className="font-subhead text-headings">
+                  <p className="font-subhead text-mio-ink">
                     {item.product.name}
                   </p>
-                  <p className="text-sm text-body/70">
+                  <p className="text-sm tabular-nums text-mio-ink-muted">
                     Qty {item.qty}
                     {item.size ? ` - Size ${item.size}` : ""}
                   </p>
                 </div>
-                <p className="text-right font-subhead text-headings">
+                <p className="text-right font-subhead tabular-nums text-mio-ink">
                   {formatMoney(item.product.price * item.qty)}
                 </p>
               </div>
@@ -116,15 +119,15 @@ export default async function OrderStatusPage({
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-secondary-800/20 pt-4">
-          <span className="font-subhead text-headings">Total</span>
-          <span className="font-subhead text-xl text-headings">
+        <div className="flex items-center justify-between border-t border-mio-border pt-4">
+          <span className="font-subhead text-mio-ink">Total</span>
+          <span className="font-subhead text-xl tabular-nums text-mio-ink">
             {formatMoney(total)}
           </span>
         </div>
         {order.invoiceUrl && (
           <a
-            className="mt-6 inline-flex rounded-lg border border-accent/40 px-5 py-2.5 font-subhead text-accent transition hover:bg-accent/10"
+            className="mio-btn-secondary mt-6"
             href={order.invoiceUrl}
             rel="noopener noreferrer"
             target="_blank"

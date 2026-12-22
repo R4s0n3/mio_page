@@ -15,14 +15,12 @@ export default function CartIcon() {
   useEffect(() => {
     updateItemCount();
 
-    // Listen for storage changes (for multi-tab support)
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === "mio_cart") {
         updateItemCount();
       }
     };
 
-    // Listen for custom cart events
     const handleCartUpdate = () => updateItemCount();
 
     window.addEventListener("storage", handleStorageChange);
@@ -35,10 +33,10 @@ export default function CartIcon() {
   }, []);
 
   return (
-    <Link href="/cart" className="group relative">
-      <ShoppingBagIcon className="size-6 transition-colors duration-200 group-hover:text-accent" />
+    <Link href="/cart" className="group relative" aria-label="Cart">
+      <ShoppingBagIcon className="size-6 transition-colors duration-mio group-hover:text-mio-accent" />
       {itemCount > 0 && (
-        <span className="absolute -right-2 -top-1 flex size-5 items-center justify-center rounded-full bg-accent p-1 font-subhead text-xs text-primary-900">
+        <span className="absolute -right-2 -top-1 flex size-5 items-center justify-center rounded-full bg-mio-accent p-1 font-text text-[10px] tabular-nums text-mio-on-accent">
           {itemCount > 99 ? "99+" : itemCount}
         </span>
       )}

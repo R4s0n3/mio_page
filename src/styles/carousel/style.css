@@ -1,79 +1,76 @@
 .embla {
-  width:100%;
+  width: 100%;
+  --slide-spacing: 1rem;
+}
 
-    --slide-height: 19rem;
-    --slide-spacing: 1rem;
-    --slide-size: 80%;
-  }
-  .embla__viewport {
-    overflow: hidden;
-  }
-  .embla__container {
-    display: flex;
-    width:100%;
-    gap:2rem;
-    touch-action: pan-y pinch-zoom;
-  }
-  .embla__slide {
-    transform: translate3d(0, 0, 0);
-  }
+.embla__viewport {
+  overflow: hidden;
+}
 
+.embla__container {
+  display: flex;
+  width: 100%;
+  gap: 1.25rem;
+  touch-action: pan-y pinch-zoom;
+}
 
-  .embla__button {
-    -webkit-tap-highlight-color: rgba(var(--text-high-contrast-rgb-value), 0.5);
-    -webkit-appearance: none;
-    appearance: none;
-    touch-action: manipulation;
-    display: inline-flex;
-    text-decoration: none;
-    cursor: pointer;
-    width: 2rem;
-    height:2rem;
-    z-index: 1;
-    border-radius: 50%;
-    color: var(--text-body);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .embla__button:disabled {
-    color: var(--detail-high-contrast);
-  }
-  .embla__button__svg {
-    width:  80%;
-    height: 80%;
-  }
+.embla__slide {
+  transform: translate3d(0, 0, 0);
+}
 
-  .embla__dot {
-    -webkit-tap-highlight-color: rgba(var(--text-high-contrast-rgb-value), 0.5);
-    -webkit-appearance: none;
-    appearance: none;
-    background-color:#f8fafc;
-    touch-action: manipulation;
-    display: inline-flex;
-    text-decoration: none;
-    cursor: pointer;
-    border: 0;
-    padding: 0;
-    margin: 0;
-    width: 1.6rem;
-    height: 1.6rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-  }
-  .embla__dot:after {
-    box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast);
-    width: 1.4rem;
-    height: 1.4rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    content: '';
-  }
-  .embla__dot--selected:after {
-    box-shadow: inset 0 0 0 0.2rem var(--text-body);
-    border: solid 2px #123123
-  }
-  
+.embla__button {
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  width: 2.25rem;
+  height: 2.25rem;
+  z-index: 1;
+  border-radius: 999px;
+  border: 1px solid var(--mio-border);
+  background: var(--mio-surface-1);
+  color: var(--mio-ink);
+  transition:
+    border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.embla__button:hover:not(:disabled) {
+  border-color: var(--mio-accent);
+  color: var(--mio-accent-ink);
+}
+
+.embla__button:disabled {
+  color: var(--mio-ink-whisper);
+  cursor: default;
+}
+
+.embla__button__svg {
+  width: 42%;
+  height: 42%;
+}
+
+.embla__dot {
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--mio-border-strong);
+  transition: background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.embla__dot--selected {
+  background: var(--mio-accent);
+}

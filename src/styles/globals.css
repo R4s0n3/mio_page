@@ -1,44 +1,437 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
-
-/* Define CSS Variables */
+/*
+  Mio Mideal Design v2
+  Single global token sheet. Neutrals are achromatic OKLCH (chroma 0).
+  Purple Era is the only brand accent. sRGB hex values are fallbacks.
+*/
 :root {
-    --font-jersey-mono: 'Jersey 10', sans-serif;
-    --font-russo-sans: 'Russo One', sans-serif;
-    --font-roboto-sans: 'Roboto', sans-serif;
+  color-scheme: dark;
+
+  --mio-bg-channels: 0.06 0 0;
+  --mio-surface-1-channels: 0.18 0 0;
+  --mio-surface-2-channels: 0.22 0 0;
+  --mio-surface-3-channels: 0.27 0 0;
+  --mio-border-channels: 0.31 0 0;
+  --mio-border-strong-channels: 0.4 0 0;
+  --mio-ink-channels: 0.97 0 0;
+  --mio-ink-muted-channels: 0.8 0 0;
+  --mio-ink-whisper-channels: 0.64 0 0;
+  --mio-accent-channels: 0.65 0.22 293;
+  --mio-accent-strong-channels: 0.72 0.18 293;
+  --mio-accent-ink-channels: 0.78 0.13 293;
+  --mio-on-accent-channels: 0.97 0 0;
+  --mio-danger-channels: 0.78 0.08 25;
+
+  --mio-bg: #010101;
+  --mio-surface-1: #121212;
+  --mio-surface-2: #1b1b1b;
+  --mio-surface-3: #262626;
+
+  --mio-border: #303030;
+  --mio-border-strong: #484848;
+
+  --mio-ink: #f5f5f5;
+  --mio-ink-muted: #bebebe;
+  --mio-ink-whisper: #8c8c8c;
+
+  --mio-accent: #8b5cf6;
+  --mio-accent-strong: #ab8bff;
+  --mio-accent-ink: #bba7ff;
+  --mio-on-accent: #f5f5f5;
+  --mio-accent-hover: #5b21b6;
+
+  --mio-danger: #e8a0a0;
+
+  --mio-grid-line: rgb(255 255 255 / 0.05);
+  --mio-radius-card: 6px;
+  --mio-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --mio-duration: 180ms;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --mio-bg-channels: 1 0 0;
+  --mio-surface-1-channels: 0.97 0 0;
+  --mio-surface-2-channels: 0.94 0 0;
+  --mio-surface-3-channels: 0.9 0 0;
+  --mio-border-channels: 0.87 0 0;
+  --mio-border-strong-channels: 0.72 0 0;
+  --mio-ink-channels: 0.12 0 0;
+  --mio-ink-muted-channels: 0.42 0 0;
+  --mio-ink-whisper-channels: 0.52 0 0;
+  --mio-accent-channels: 0.5 0.24 293;
+  --mio-accent-strong-channels: 0.44 0.22 293;
+  --mio-accent-ink-channels: 0.44 0.22 293;
+  --mio-on-accent-channels: 1 0 0;
+  --mio-danger-channels: 0.48 0.14 25;
+
+  --mio-bg: #ffffff;
+  --mio-surface-1: #f5f5f5;
+  --mio-surface-2: #ebebeb;
+  --mio-surface-3: #e0e0e0;
+
+  --mio-border: #d4d4d4;
+  --mio-border-strong: #a3a3a3;
+
+  --mio-ink: #0a0a0a;
+  --mio-ink-muted: #4d4d4d;
+  --mio-ink-whisper: #696969;
+
+  --mio-accent: #702cdb;
+  --mio-accent-strong: #5b21b6;
+  --mio-accent-ink: #5b21b6;
+  --mio-on-accent: #ffffff;
+  --mio-accent-hover: #5b21b6;
+
+  --mio-danger: #9f2d2d;
+
+  --mio-grid-line: rgb(0 0 0 / 0.05);
+}
+
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --mio-bg: oklch(var(--mio-bg-channels));
+    --mio-surface-1: oklch(var(--mio-surface-1-channels));
+    --mio-surface-2: oklch(var(--mio-surface-2-channels));
+    --mio-surface-3: oklch(var(--mio-surface-3-channels));
+    --mio-border: oklch(var(--mio-border-channels));
+    --mio-border-strong: oklch(var(--mio-border-strong-channels));
+    --mio-ink: oklch(var(--mio-ink-channels));
+    --mio-ink-muted: oklch(var(--mio-ink-muted-channels));
+    --mio-ink-whisper: oklch(var(--mio-ink-whisper-channels));
+    --mio-accent: oklch(var(--mio-accent-channels));
+    --mio-accent-strong: oklch(var(--mio-accent-strong-channels));
+    --mio-accent-ink: oklch(var(--mio-accent-ink-channels));
+    --mio-on-accent: oklch(var(--mio-on-accent-channels));
+    --mio-accent-hover: oklch(0.45 0.2 293);
+    --mio-danger: oklch(var(--mio-danger-channels));
   }
 
-  @keyframes gradientAnimation {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
+  [data-theme="light"] {
+    --mio-bg: oklch(var(--mio-bg-channels));
+    --mio-surface-1: oklch(var(--mio-surface-1-channels));
+    --mio-surface-2: oklch(var(--mio-surface-2-channels));
+    --mio-surface-3: oklch(var(--mio-surface-3-channels));
+    --mio-border: oklch(var(--mio-border-channels));
+    --mio-border-strong: oklch(var(--mio-border-strong-channels));
+    --mio-ink: oklch(var(--mio-ink-channels));
+    --mio-ink-muted: oklch(var(--mio-ink-muted-channels));
+    --mio-ink-whisper: oklch(var(--mio-ink-whisper-channels));
+    --mio-accent: oklch(var(--mio-accent-channels));
+    --mio-accent-strong: oklch(var(--mio-accent-strong-channels));
+    --mio-accent-ink: oklch(var(--mio-accent-ink-channels));
+    --mio-on-accent: oklch(var(--mio-on-accent-channels));
+    --mio-accent-hover: oklch(0.4 0.2 293);
+    --mio-danger: oklch(var(--mio-danger-channels));
   }
-  
-  .gradient-text {
-    margin: 1rem 0;
-    background-image: radial-gradient(
-      circle at 10% 20%,
-      rgb(222, 168, 248) 0%,
-      rgb(168, 222, 248) 25%,
-      rgb(189, 250, 205) 50%,
-      rgb(243, 250, 189) 75%,
-      rgb(250, 227, 189) 90%,
-      rgb(248, 172, 172) 95%,
-      rgb(254, 211, 252) 100%
+}
+
+@layer base {
+  html {
+    background: var(--mio-bg);
+  }
+
+  body {
+    background: var(--mio-bg);
+    color: var(--mio-ink);
+    font-family: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--mio-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--mio-accent);
+    color: var(--mio-on-accent);
+  }
+}
+
+@layer components {
+  .mio-page {
+    @apply flex min-h-screen flex-col items-center bg-mio-bg font-text text-mio-ink;
+  }
+
+  .mio-kicker {
+    @apply font-text text-[11px] uppercase tracking-[0.22em] text-mio-ink-whisper;
+  }
+
+  .mio-hairline {
+    @apply relative h-px w-full bg-mio-border;
+  }
+
+  .mio-hairline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 1px;
+    width: 3rem;
+    background: color-mix(in srgb, var(--mio-accent) 70%, transparent);
+  }
+
+  .font-headline {
+    font-weight: 400;
+    font-synthesis: none;
+  }
+
+  .mio-card {
+    border: 1px solid var(--mio-border);
+    border-radius: var(--mio-radius-card);
+    background: var(--mio-surface-1);
+  }
+
+  .mio-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-subhead text-sm uppercase tracking-wide;
+    transition:
+      background-color var(--mio-duration) var(--mio-ease),
+      border-color var(--mio-duration) var(--mio-ease),
+      color var(--mio-duration) var(--mio-ease),
+      transform var(--mio-duration) var(--mio-ease);
+  }
+
+  .mio-btn-primary {
+    @apply mio-btn bg-mio-ink text-mio-bg;
+  }
+
+  .mio-btn-primary:hover {
+    background: var(--mio-accent-hover);
+    color: var(--mio-on-accent);
+  }
+
+  .mio-btn-secondary {
+    @apply mio-btn border border-mio-border-strong bg-transparent text-mio-ink;
+  }
+
+  .mio-btn-secondary:hover {
+    border-color: var(--mio-accent);
+    color: var(--mio-accent-ink);
+  }
+
+  .mio-input {
+    @apply w-full rounded-md border border-mio-border bg-mio-bg px-3 py-2.5 font-text text-mio-ink outline-none;
+    transition: border-color var(--mio-duration) var(--mio-ease);
+  }
+
+  .mio-input:focus {
+    border-color: var(--mio-accent);
+  }
+
+  .tech-grid {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--mio-grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--mio-grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(
+      ellipse 72% 68% at 50% 42%,
+      #000 18%,
+      transparent 78%
     );
-    background-size: 200% 200%; /* Increase size for smooth animation */
-    animation: gradientAnimation 5s ease infinite; /* Animation properties */
-    color: transparent;
-    -webkit-background-clip: text; /* For Safari */
-    background-clip: text;
   }
+}
+
+.hero-logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.hero-logo-mark {
+  animation: mio-logo-resolve 450ms var(--mio-ease) both;
+}
+
+.hero-logo-pixels {
+  pointer-events: none;
+  position: absolute;
+  inset: 8%;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: 2px;
+}
+
+.hero-logo-pixels span {
+  background: var(--mio-ink);
+  opacity: 0;
+  animation: mio-pixel-cell 450ms steps(2, end) both;
+}
+
+@keyframes mio-logo-resolve {
+  0% {
+    opacity: 0;
+    filter: contrast(3.2) brightness(1.35);
+    transform: scale(0.96);
+  }
+  58% {
+    opacity: 1;
+    filter: contrast(1.35);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes mio-pixel-cell {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.4);
+  }
+  45% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo-mark {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .hero-logo-pixels {
+    display: none;
+  }
+}
+
+.holo-fallback {
+  background-color: #050507;
+  background-image:
+    linear-gradient(rgb(139 92 246 / 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(139 92 246 / 0.18) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.holo-foil {
+  --holo-x: 50%;
+  --holo-y: 40%;
+  position: relative;
+  isolation: isolate;
+}
+
+.holo-foil::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--holo-x) var(--holo-y),
+    rgb(139 92 246 / 0.08),
+    transparent 58%
+  );
+  transition: opacity 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.holo-badge {
+  background: linear-gradient(
+    135deg,
+    oklch(0.22 0.08 293),
+    oklch(0.65 0.22 293 / 0.35) 48%,
+    oklch(0.97 0 0 / 0.18) 52%,
+    oklch(0.22 0.08 293)
+  );
+}
+
+@media (hover: hover) {
+  .holo-foil:hover {
+    border-color: oklch(0.65 0.22 293 / 0.45);
+  }
+
+  .holo-foil:hover::after {
+    opacity: 1;
+  }
+}
+
+.holo-foil:focus-visible,
+.holo-foil:focus-within {
+  border-color: oklch(0.65 0.22 293 / 0.45);
+}
+
+.holo-foil:focus-visible::after,
+.holo-foil:focus-within::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-foil::after {
+    display: none;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --mio-bg-channels: 1 0 0;
+    --mio-surface-1-channels: 1 0 0;
+    --mio-surface-2-channels: 1 0 0;
+    --mio-surface-3-channels: 0.97 0 0;
+    --mio-border-channels: 0.18 0 0;
+    --mio-border-strong-channels: 0.18 0 0;
+    --mio-ink-channels: 0 0 0;
+    --mio-ink-muted-channels: 0.25 0 0;
+    --mio-ink-whisper-channels: 0.35 0 0;
+    --mio-accent-channels: 0 0 0;
+    --mio-accent-strong-channels: 0 0 0;
+    --mio-accent-ink-channels: 0 0 0;
+    --mio-on-accent-channels: 1 0 0;
+    --mio-bg: #ffffff;
+    --mio-surface-1: #ffffff;
+    --mio-surface-2: #ffffff;
+    --mio-surface-3: #f5f5f5;
+    --mio-border: #111111;
+    --mio-border-strong: #111111;
+    --mio-ink: #000000;
+    --mio-ink-muted: #222222;
+    --mio-ink-whisper: #444444;
+    --mio-accent: #000000;
+    --mio-accent-strong: #000000;
+    --mio-accent-ink: #000000;
+    --mio-on-accent: #ffffff;
+    --mio-accent-hover: #000000;
+    --mio-grid-line: transparent;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .site-header,
+  footer,
+  .tech-grid,
+  .hero-logo-pixels {
+    display: none !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: underline;
+  }
+
+  .mio-btn-primary,
+  a.mio-btn-primary {
+    background: transparent !important;
+    color: #000000 !important;
+    border: 1px solid #000000;
+    text-decoration: none;
+  }
+}

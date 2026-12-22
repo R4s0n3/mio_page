@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import AsciiAccent from "./ascii-accent";
+import TechGrid from "./tech-grid";
+
 const socialLinks: SocialListItem[] = [
   {
     id: "discord",
@@ -33,16 +36,24 @@ const legalLinks = [
 
 export default function Footer() {
   return (
-    <footer className="flex w-full items-center justify-center gap-8 bg-primary-900 p-8 font-sans text-headings">
-      <div className="container flex flex-col items-center justify-center gap-8">
-        <h5 className="w-full text-center font-subhead text-3xl uppercase">
-          Come hang with us!
-        </h5>
+    <footer className="relative flex w-full items-center justify-center overflow-hidden border-t border-mio-border bg-mio-bg p-8 font-text text-mio-ink">
+      <TechGrid />
+      <div className="container relative flex flex-col items-center justify-center gap-8">
+        <AsciiAccent />
+        <div className="flex w-full flex-col gap-3">
+          <p className="mio-kicker text-center">04 / Studio</p>
+          <h5 className="w-full text-center font-headline text-4xl uppercase leading-none text-mio-ink">
+            Come hang with us!
+          </h5>
+          <div className="relative h-px w-full bg-mio-border">
+            <span className="absolute left-1/2 top-0 h-px w-12 -translate-x-1/2 bg-[color-mix(in_srgb,var(--mio-accent)_70%,transparent)]" />
+          </div>
+        </div>
         <div className="flex w-full items-center justify-center gap-4">
           {socialLinks.map((link) => (
             <Link key={link.id} href={link.link}>
               <Image
-                className="size-7"
+                className="size-7 opacity-80 transition-opacity duration-mio hover:opacity-100"
                 src={`/assets/social-media/${link.icon}.svg`}
                 alt={link.id}
                 width={50}
@@ -52,10 +63,10 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="flex flex-col gap-4 text-xs uppercase lg:flex-row">
+        <div className="flex flex-col gap-4 text-xs uppercase tracking-wide lg:flex-row">
           {legalLinks.map((link) => (
             <Link
-              className="text-center underline underline-offset-4 transition duration-300 hover:text-accent"
+              className="text-center text-mio-ink-muted underline underline-offset-4 transition-colors duration-mio hover:text-mio-accent"
               key={link.href}
               href={link.href}
             >
@@ -63,9 +74,9 @@ export default function Footer() {
             </Link>
           ))}
         </div>
-        <div>
-          <h3 className="gradient-text text-xs">© {year} Mio Mideal</h3>
-        </div>
+        <p className="font-text text-xs uppercase tracking-[0.18em] text-mio-ink-whisper">
+          © {year} Mio Mideal
+        </p>
       </div>
     </footer>
   );

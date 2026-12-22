@@ -39,31 +39,31 @@ export default async function SponsorSuccessPage({
   const successful = result.status === "active";
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-primary-900 px-4 py-28 text-headings">
-      <section className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-highlight-cyan/30 bg-surface p-8 text-center shadow-2xl shadow-highlight-cyan/10 sm:p-12">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-highlight-magenta via-highlight-cyan to-highlight-green" />
-        <p className="mb-3 font-subhead text-sm uppercase tracking-[0.25em] text-highlight-cyan">
+    <main className="flex min-h-screen items-center justify-center bg-mio-bg px-4 py-28 text-mio-ink">
+      <section className="relative w-full max-w-2xl overflow-hidden rounded-card border border-mio-border bg-mio-surface-1 p-8 text-center sm:p-12">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-mio-accent" />
+        <p className="mio-kicker mb-3">
           {successful ? "You own the spot" : "Sponsor checkout"}
         </p>
         <h1 className="font-headline text-5xl sm:text-6xl">
           {successful ? "LOOK AT YOU GO." : result.status.toUpperCase()}
         </h1>
-        <p className="mx-auto mt-5 max-w-lg font-text text-body/80">
+        <p className="mx-auto mt-5 max-w-lg font-text text-mio-ink-muted">
           {result.message}
         </p>
         {result.slotName && (
-          <div className="mx-auto mt-8 grid max-w-md grid-cols-2 gap-3 rounded-xl bg-primary-900/70 p-4 text-left text-sm">
-            <span className="text-body/50">Placement</span>
+          <div className="mx-auto mt-8 grid max-w-md grid-cols-2 gap-3 rounded-card border border-mio-border bg-mio-bg p-4 text-left text-sm">
+            <span className="text-mio-ink-whisper">Placement</span>
             <span className="text-right font-subhead">{result.slotName}</span>
-            <span className="text-body/50">Paid</span>
-            <span className="text-right font-subhead">
+            <span className="text-mio-ink-whisper">Paid</span>
+            <span className="text-right font-subhead tabular-nums">
               {result.amount ? formatPrice(result.amount) : "—"}
             </span>
           </div>
         )}
         {result.invoiceUrl && (
           <a
-            className="mt-5 inline-flex rounded-lg border border-highlight-cyan/35 px-5 py-2.5 font-subhead text-highlight-cyan transition hover:bg-highlight-cyan/10"
+            className="mio-btn-secondary mt-5"
             href={result.invoiceUrl}
             rel="noopener noreferrer"
             target="_blank"
@@ -73,16 +73,10 @@ export default async function SponsorSuccessPage({
           </a>
         )}
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link
-            className="rounded-lg bg-highlight-cyan px-6 py-3 font-subhead text-primary-900 transition hover:bg-highlight-green"
-            href="/#sponsors"
-          >
+          <Link className="mio-btn-primary" href="/#sponsors">
             View sponsor wall
           </Link>
-          <Link
-            className="rounded-lg border border-body/20 px-6 py-3 font-subhead transition hover:border-highlight-magenta hover:text-highlight-magenta"
-            href="/"
-          >
+          <Link className="mio-btn-secondary" href="/">
             Back home
           </Link>
         </div>

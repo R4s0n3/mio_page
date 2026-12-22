@@ -3,45 +3,40 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { tappenCopy, tappenLinks } from "@/content/tappen-update";
+import TechGrid from "./tech-grid";
+import HoloFoil from "./holo-foil";
 
 const solidLink =
-  "inline-flex w-full items-center justify-center gap-3 rounded-full px-6 py-3 text-center font-subhead uppercase transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto";
+  "inline-flex w-full items-center justify-center gap-3 rounded-full px-6 py-3 text-center font-subhead text-sm uppercase tracking-wide transition-colors duration-mio focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mio-accent sm:w-auto";
 
 export default function TappenUpdate() {
   return (
     <section
       id="tappen"
       aria-labelledby="tappen-update-heading"
-      className="container scroll-mt-24 px-4 py-8"
+      className="container relative scroll-mt-24 overflow-hidden px-4 py-8"
     >
-      <div className="relative overflow-hidden rounded-2xl border-2 border-highlight-cyan/40 bg-secondary-900/70 p-5 sm:p-8 lg:p-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-highlight-magenta/20 blur-3xl"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-28 -left-16 size-72 rounded-full bg-highlight-cyan/15 blur-3xl"
-        />
+      <TechGrid />
+      <HoloFoil className="relative overflow-hidden rounded-card border border-mio-border bg-mio-surface-1 p-5 sm:p-8 lg:p-10">
         <div className="relative grid items-center gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
           <TappenCardFan />
           <div className="flex min-w-0 flex-col gap-5">
-            <span className="w-fit rounded-full bg-highlight-magenta px-3 py-1 font-subhead text-sm uppercase text-primary-900">
+            <span className="holo-badge w-fit rounded-full border border-[color-mix(in_srgb,var(--mio-accent)_50%,transparent)] px-3 py-1 font-text text-[11px] uppercase tracking-[0.18em] text-mio-accent-ink">
               {tappenCopy.badge}
             </span>
             <h2
               id="tappen-update-heading"
-              className="font-headline text-4xl font-extrabold uppercase leading-none text-highlight-cyan underline underline-offset-8 sm:text-6xl"
+              className="font-headline text-4xl uppercase leading-none text-mio-ink sm:text-6xl"
             >
               {tappenCopy.title}
             </h2>
-            <p className="font-text text-base leading-7 text-headings sm:text-lg">
+            <p className="font-text text-base leading-7 text-mio-ink-muted sm:text-lg">
               {tappenCopy.body}
             </p>
             <TappenActionLinks variant="solid" />
           </div>
         </div>
-      </div>
+      </HoloFoil>
     </section>
   );
 }
@@ -52,15 +47,14 @@ function TappenCardFan() {
       <div className="relative h-full w-full">
         <div
           aria-hidden
-          className="absolute right-2 top-8 h-52 w-36 rotate-6 rounded-xl border-2 border-highlight-magenta/70 bg-gradient-to-br from-zinc-700 via-black to-zinc-900 shadow-xl sm:h-60 sm:w-40"
+          className="absolute right-2 top-8 h-52 w-36 rotate-6 rounded-card border border-mio-border bg-mio-surface-2 sm:h-60 sm:w-40"
         >
-          <div className="absolute inset-2.5 rounded-lg border border-white/15" />
-          <div className="absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-white/20 to-transparent" />
+          <div className="absolute inset-2.5 rounded-[4px] border border-mio-border" />
         </div>
-        <div className="absolute left-1 top-3 flex h-52 w-36 -rotate-6 items-center justify-center rounded-xl border-2 border-highlight-cyan/80 bg-black shadow-2xl sm:h-60 sm:w-40">
+        <div className="absolute left-1 top-3 flex h-52 w-36 -rotate-6 items-center justify-center rounded-card border border-mio-border-strong bg-mio-bg sm:h-60 sm:w-40">
           <div
             aria-hidden
-            className="absolute inset-2.5 rounded-lg border border-white/20"
+            className="absolute inset-2.5 rounded-[4px] border border-mio-border"
           />
           <Image
             src="/assets/apps/tappen.svg"
@@ -68,10 +62,6 @@ function TappenCardFan() {
             width={96}
             height={148}
             className="relative z-10 h-28 w-auto sm:h-32"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-l-xl bg-gradient-to-r from-white/30 to-transparent"
           />
         </div>
       </div>
@@ -82,12 +72,12 @@ function TappenCardFan() {
 export function TappenActionLinks({ variant }: { variant: "solid" | "text" }) {
   const playClass =
     variant === "solid"
-      ? `${solidLink} bg-highlight-cyan text-primary-900 hover:bg-accent hover:text-headings focus-visible:outline-highlight-cyan`
-      : "inline-flex w-fit items-center gap-2 font-subhead text-lg uppercase text-highlight-cyan underline underline-offset-4 transition duration-300 hover:text-accent";
+      ? `${solidLink} bg-mio-ink text-mio-bg hover:bg-mio-accent hover:text-mio-on-accent`
+      : "inline-flex w-fit items-center gap-2 font-subhead text-lg uppercase tracking-wide text-mio-ink underline decoration-mio-border underline-offset-4 transition-colors duration-mio hover:text-mio-accent";
   const infoClass =
     variant === "solid"
-      ? `${solidLink} border-2 border-highlight-cyan text-highlight-cyan hover:border-accent hover:text-accent focus-visible:outline-accent`
-      : "inline-flex w-fit items-center gap-2 font-subhead text-lg uppercase text-highlight-cyan underline underline-offset-4 transition duration-300 hover:text-accent";
+      ? `${solidLink} border border-mio-border-strong text-mio-ink hover:border-mio-accent hover:text-mio-accent-ink`
+      : "inline-flex w-fit items-center gap-2 font-subhead text-lg uppercase tracking-wide text-mio-ink underline decoration-mio-border underline-offset-4 transition-colors duration-mio hover:text-mio-accent";
 
   return (
     <div

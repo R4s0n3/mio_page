@@ -4,46 +4,25 @@ import {
 } from "@heroicons/react/24/solid";
 import Link from "next/link";
 import CartIcon from "./cart-icon";
-
-const navLinks = [
-  { label: "projects", href: "/projects" },
-  { label: "about", href: "/#about" },
-  { label: "merch", href: "/#merch" },
-];
+import HeaderNav from "./header-nav";
 
 export default async function Header() {
-  function createNavLinks(item: { label: string; href: string }) {
-    return <NavLink key={item.label} {...item} />;
-  }
-
   return (
-    <header className="fixed top-0 z-50 flex w-full items-center justify-center bg-primary-900 p-1 font-headline text-xl text-headings">
+    <header className="site-header fixed top-0 z-50 flex w-full items-center justify-center border-b border-mio-border bg-[color-mix(in_srgb,var(--mio-bg)_95%,transparent)] p-2 font-headline text-xl text-mio-ink backdrop-blur-sm">
       <div className="container flex justify-between px-4">
         <div className="flex gap-4">
-          <Link href="/">
-            <GlobeAltIcon className="size-6" />
+          <Link href="/" aria-label="Mio Mideal home">
+            <GlobeAltIcon className="size-6 transition-colors duration-mio hover:text-mio-accent" />
           </Link>
         </div>
-        <div className="flex gap-4">{navLinks.map(createNavLinks)}</div>
+        <HeaderNav />
         <div className="flex gap-4">
           <CartIcon />
           <Link href="/#merch" aria-label="Shop">
-            <BuildingStorefrontIcon className="size-6" />
+            <BuildingStorefrontIcon className="size-6 transition-colors duration-mio hover:text-mio-accent" />
           </Link>
         </div>
       </div>
     </header>
-  );
-}
-
-function NavLink(props: { label: string; href: string }) {
-  const { label, href } = props;
-  return (
-    <Link
-      className="uppercase transition duration-300 hover:text-accent"
-      href={href}
-    >
-      {label}
-    </Link>
   );
 }
