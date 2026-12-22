@@ -105,7 +105,7 @@ export default function RightOfWithdrawal() {
           Wenn Sie den Vertrag widerrufen wollen, können Sie dieses Formular
           ausfüllen und an uns übermitteln:
         </p>
-        <div className="rounded-xl border border-body/15 bg-primary-900/40 p-5">
+        <div className="rounded-card border border-mio-border bg-mio-bg p-5">
           <p>
             An Pascal Schoenen, handelnd unter „Mio Mideal“,
             Kaiser-Friedrich-Ring 17, 66740 Saarlouis, Deutschland, Telefon: +49

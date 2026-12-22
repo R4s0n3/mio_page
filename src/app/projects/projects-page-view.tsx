@@ -40,7 +40,7 @@ export default function ProjectsPageView() {
 
   if (!projects?.length) {
     return (
-      <div className="rounded border-2 border-secondary-800/30 bg-secondary-800/20 p-6 font-text text-body">
+      <div className="rounded-card border border-mio-border bg-mio-surface-1 p-6 font-text text-mio-ink-muted">
         No public projects are available right now.
       </div>
     );
@@ -64,39 +64,37 @@ export default function ProjectsPageView() {
       </div>
 
       {selectedProject ? (
-        <aside className="fixed inset-x-4 top-10 z-40 flex max-h-[45vh] flex-col gap-4 overflow-y-auto rounded-b border-2 border-secondary-800/30 bg-primary-900/95 p-5 shadow-2xl lg:sticky lg:inset-x-auto lg:top-20 lg:z-auto lg:h-fit lg:max-h-none lg:min-h-64 lg:gap-5 lg:overflow-visible lg:rounded lg:bg-secondary-800/20 lg:p-6 lg:shadow-none">
+        <aside className="fixed inset-x-4 top-10 z-40 flex max-h-[45vh] flex-col gap-4 overflow-y-auto rounded-card border border-mio-border bg-mio-bg p-5 lg:sticky lg:inset-x-auto lg:top-20 lg:z-auto lg:h-fit lg:max-h-none lg:min-h-64 lg:gap-5 lg:overflow-visible lg:bg-mio-surface-1 lg:p-6">
           <div className="flex items-center justify-between gap-4">
-            <p className="font-subhead text-sm uppercase text-highlight-cyan">
-              Project info
-            </p>
+            <p className="mio-kicker">Project info</p>
             <button
               type="button"
               aria-label="Close project info"
               onClick={handleCloseProject}
-              className="rounded p-1 text-headings transition duration-300 hover:bg-secondary-800/60 hover:text-accent"
+              className="rounded-md p-1 text-mio-ink transition-colors duration-mio hover:bg-mio-surface-2 hover:text-mio-accent"
             >
               <XMarkIcon className="size-6" />
             </button>
           </div>
           <>
             <div className="flex flex-wrap items-center gap-3">
-              <h2 className="font-headline text-4xl text-headings">
+              <h2 className="font-headline text-4xl text-mio-ink">
                 {selectedProject.name}
               </h2>
               {isTappenProject(selectedProject) ? (
-                <span className="rounded-full bg-highlight-magenta px-3 py-1 font-subhead text-sm uppercase text-primary-900">
+                <span className="rounded-full border border-mio-border-strong px-3 py-1 font-text text-[11px] uppercase tracking-wide text-mio-ink-muted">
                   {tappenCopy.badge}
                 </span>
               ) : null}
             </div>
-            <p className="whitespace-pre-line font-text text-base leading-7 text-body">
+            <p className="whitespace-pre-line font-text text-base leading-7 text-mio-ink-muted">
               {getProjectDescription(selectedProject)}
             </p>
             {isTappenProject(selectedProject) ? (
               <TappenActionLinks variant="text" />
             ) : selectedProject.url ? (
               <Link
-                className="mt-2 inline-flex w-fit items-center gap-2 font-subhead text-lg uppercase text-highlight-cyan underline underline-offset-4 transition duration-300 hover:text-accent"
+                className="mt-2 inline-flex w-fit items-center gap-2 font-subhead text-lg uppercase tracking-wide text-mio-ink underline decoration-mio-border underline-offset-4 transition-colors duration-mio hover:text-mio-accent"
                 href={selectedProject.url}
                 target="_blank"
                 rel="noreferrer"

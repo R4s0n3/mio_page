@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { HydrateClient } from "@/trpc/server";
@@ -7,30 +6,28 @@ import CreatorSection from "./_components/creator-section";
 import MerchCarousel from "./_components/merch-carousel";
 import SponsorSpot from "./_components/sponsor-spot";
 import TappenUpdate from "./_components/tappen-update";
+import HeroLogo from "./_components/hero-logo";
+import SectionHeading from "./_components/section-heading";
+import TechGrid from "./_components/tech-grid";
 
 export default async function Home() {
   return (
     <HydrateClient>
-      <main className="flex min-h-screen flex-col items-center gap-16 bg-gradient-to-b from-primary-800 to-primary-900 py-20 font-subhead text-headings">
+      <main className="mio-page gap-16 py-20">
         <section
           id="home"
-          className="container flex flex-col justify-center gap-12 px-4 pt-16"
+          className="container relative flex flex-col justify-center gap-12 overflow-hidden px-4 pt-16"
         >
-          <div className="flex w-full flex-col items-center justify-center gap-4">
-            <Image
-              className="logo-animation size-56"
-              alt="mio logo"
-              width={225}
-              height={225}
-              src="/SVG/logo.svg"
-            />
-            <h1 className="font-headline text-5xl sm:text-[5rem]">
+          <TechGrid />
+          <div className="relative flex w-full flex-col items-center justify-center gap-4">
+            <HeroLogo />
+            <h1 className="font-headline text-5xl text-mio-ink sm:text-[5rem]">
               Mio Mideal
             </h1>
           </div>
-          <div id="sponsors" className="w-full scroll-mt-24">
+          <div id="sponsors" className="relative w-full scroll-mt-24">
             <SponsorSpot placement="HERO_BILLBOARD" variant="billboard" />
-            <p className="mx-auto mt-2 max-w-xl text-center font-text text-[10px] uppercase tracking-[0.12em] text-body/35">
+            <p className="mx-auto mt-3 max-w-xl text-center font-text text-[11px] uppercase tracking-[0.14em] text-mio-ink-whisper">
               Sponsor perk · Every sponsor gets a little Mio mystery care
               package. We&apos;ll email you after checkout to arrange the
               surprise.
@@ -43,11 +40,13 @@ export default async function Home() {
           className="container flex flex-col gap-8 px-4 py-8"
         >
           <div className="grid items-start gap-8 lg:grid-cols-[1fr_21rem]">
-            <div className="flex flex-col gap-8">
-              <h2 className="font-headline text-3xl font-extrabold text-highlight-cyan underline underline-offset-8 sm:text-[3rem]">
-                FEATURED PROJECTS
-              </h2>
-              <p className="w-full max-w-md font-text">
+            <div className="flex flex-col gap-6">
+              <SectionHeading
+                index="01"
+                kicker="Projects"
+                title="FEATURED PROJECTS"
+              />
+              <p className="w-full max-w-md font-text leading-7 text-mio-ink-muted">
                 At Mio Mideal, we champion creativity to master projects
                 embodying excellence and bold innovation. Explore our work!
                 We&apos;re happy to showcase expertise and impactful solutions
@@ -59,7 +58,7 @@ export default async function Home() {
           <ProjectsGrid />
           <SponsorSpot placement="PROJECTS_STRIP" variant="strip" />
           <Link
-            className="w-fit font-subhead text-xl uppercase text-highlight-cyan underline underline-offset-4 transition duration-300 hover:text-accent"
+            className="w-fit font-subhead text-lg uppercase tracking-wide text-mio-ink underline decoration-mio-border underline-offset-4 transition-colors duration-mio hover:text-mio-accent hover:decoration-mio-accent"
             href="/projects"
           >
             View all projects
@@ -67,11 +66,9 @@ export default async function Home() {
         </section>
         <section id="about" className="container flex flex-col gap-8 px-4 py-8">
           <div className="grid items-start gap-10 lg:grid-cols-[1fr_22rem]">
-            <div className="flex flex-col gap-8">
-              <h2 className="font-headline text-3xl font-extrabold text-highlight-green underline underline-offset-8 sm:text-[3rem]">
-                ABOUT
-              </h2>
-              <p className="w-full max-w-md font-text">
+            <div className="flex flex-col gap-6">
+              <SectionHeading index="02" kicker="Studio" title="ABOUT" />
+              <p className="w-full max-w-md font-text leading-7 text-mio-ink-muted">
                 Innovation is my craft. Through creativity and curiosity, I
                 shape ideas into experiences that inspire, engage, and already
                 make a difference in real-world scenarios. Every project
@@ -84,10 +81,8 @@ export default async function Home() {
           <CreatorSection />
         </section>
         <section id="merch" className="container flex flex-col gap-8 px-4 py-8">
-          <h2 className="font-headline text-3xl font-extrabold text-highlight-magenta underline underline-offset-8 sm:text-[3rem]">
-            MERCH
-          </h2>
-          <p className="w-full max-w-md font-text">
+          <SectionHeading index="03" kicker="Shop" title="MERCH" />
+          <p className="w-full max-w-md font-text leading-7 text-mio-ink-muted">
             This isn&#39;t really about merch. It&#39;s about that thin layer
             between creating for love and creating to stay afloat. We put our
             ideas on fabric and paper, not because that&#39;s truly what we

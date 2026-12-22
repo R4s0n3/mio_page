@@ -134,7 +134,7 @@ export default function SponsorCheckoutDialog({
     <div
       aria-labelledby="sponsor-checkout-title"
       aria-modal="true"
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-primary-900/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-mio-bg/90 p-4"
       role="dialog"
     >
       <button
@@ -145,23 +145,21 @@ export default function SponsorCheckoutDialog({
         type="button"
       />
       <form
-        className="relative my-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-highlight-cyan/30 bg-surface shadow-2xl shadow-highlight-cyan/15"
+        className="relative my-auto w-full max-w-3xl overflow-hidden rounded-card border border-mio-border bg-mio-surface-1"
         onSubmit={handleSubmit}
       >
-        <div className="h-1 bg-gradient-to-r from-highlight-magenta via-highlight-cyan to-highlight-green" />
-        <div className="flex items-start justify-between gap-5 border-b border-body/10 p-5 sm:p-7">
+        <div className="h-px bg-mio-accent" />
+        <div className="flex items-start justify-between gap-5 border-b border-mio-border p-5 sm:p-7">
           <div>
-            <p className="font-subhead text-xs uppercase tracking-[0.22em] text-highlight-cyan">
-              Sponsor · {slot.name}
-            </p>
+            <p className="mio-kicker">Sponsor · {slot.name}</p>
             <h2
-              className="mt-1 font-headline text-4xl text-headings sm:text-5xl"
+              className="mt-1 font-headline text-4xl text-mio-ink sm:text-5xl"
               id="sponsor-checkout-title"
             >
               MAKE THE SPOT YOURS.
             </h2>
             {isFixed && (
-              <p className="mt-2 max-w-md font-text text-sm normal-case tracking-normal text-body/70">
+              <p className="mt-2 max-w-md font-text text-sm normal-case tracking-normal text-mio-ink-muted">
                 {formatSponsorPrice(slot.basePrice)} once for {termDays} days.
                 The spot stays yours until then and cannot be outbid.
               </p>
@@ -169,7 +167,7 @@ export default function SponsorCheckoutDialog({
           </div>
           <button
             aria-label="Close"
-            className="rounded-full border border-body/15 p-2 text-body/60 transition hover:border-highlight-magenta hover:text-highlight-magenta"
+            className="rounded-full border border-mio-border p-2 text-mio-ink-muted transition-colors duration-mio hover:border-mio-accent hover:text-mio-accent"
             disabled={isSubmitting}
             onClick={onClose}
             type="button"
@@ -181,7 +179,7 @@ export default function SponsorCheckoutDialog({
         <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-[0.85fr_1.15fr]">
           <div className="flex flex-col gap-3">
             <button
-              className="flex min-h-60 flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-highlight-cyan/35 bg-primary-900/60 p-5 text-center transition hover:border-highlight-cyan hover:bg-primary-900"
+              className="flex min-h-60 flex-col items-center justify-center gap-3 rounded-card border border-dashed border-mio-border-strong bg-mio-bg p-5 text-center transition-colors duration-mio hover:border-mio-accent"
               onClick={() => uploadRef.current?.click()}
               onDragOver={(event) => event.preventDefault()}
               onDrop={handleDrop}
@@ -196,11 +194,11 @@ export default function SponsorCheckoutDialog({
                 />
               ) : (
                 <>
-                  <CloudArrowUpIcon className="size-10 text-highlight-cyan" />
-                  <span className="font-subhead text-headings">
+                  <CloudArrowUpIcon className="size-10 text-mio-ink-muted" />
+                  <span className="font-subhead text-mio-ink">
                     Drop your logo here
                   </span>
-                  <span className="font-text text-xs text-body/45">
+                  <span className="font-text text-xs text-mio-ink-whisper">
                     PNG, JPEG, animated GIF, or WebP · 2 MB max
                   </span>
                 </>
@@ -214,45 +212,45 @@ export default function SponsorCheckoutDialog({
               type="file"
             />
             {logo && (
-              <p className="truncate font-text text-xs text-body/50">
+              <p className="truncate font-text text-xs text-mio-ink-whisper">
                 {logo.name}
               </p>
             )}
           </div>
 
           <div className="flex flex-col gap-4">
-            <label className="flex flex-col gap-1.5 font-text text-sm text-body/70">
+            <label className="flex flex-col gap-1.5 font-text text-sm text-mio-ink-muted">
               Brand / company name
               <input
-                className="rounded-lg border border-body/15 bg-primary-900/70 px-3 py-2.5 text-headings outline-none transition focus:border-highlight-cyan"
+                className="mio-input"
                 maxLength={80}
                 name="advertiserName"
                 placeholder="Very Cool Company"
                 required
               />
             </label>
-            <label className="flex flex-col gap-1.5 font-text text-sm text-body/70">
+            <label className="flex flex-col gap-1.5 font-text text-sm text-mio-ink-muted">
               Website
               <input
-                className="rounded-lg border border-body/15 bg-primary-900/70 px-3 py-2.5 text-headings outline-none transition focus:border-highlight-cyan"
+                className="mio-input"
                 name="websiteUrl"
                 placeholder="https://verycool.example"
                 required
                 type="url"
               />
             </label>
-            <label className="flex flex-col gap-1.5 font-text text-sm text-body/70">
+            <label className="flex flex-col gap-1.5 font-text text-sm text-mio-ink-muted">
               Receipt &amp; goodie contact email
               <input
                 autoComplete="email"
-                className="rounded-lg border border-body/15 bg-primary-900/70 px-3 py-2.5 text-headings outline-none transition focus:border-highlight-cyan"
+                className="mio-input"
                 name="advertiserEmail"
                 placeholder="hello@verycool.example"
                 required
                 type="email"
               />
             </label>
-            <div className="mt-1 rounded-xl border border-highlight-green/20 bg-highlight-green/5 p-3 font-text text-xs leading-relaxed text-body/60">
+            <div className="mt-1 rounded-card border border-mio-border bg-mio-bg p-3 font-text text-xs leading-relaxed text-mio-ink-muted">
               {isFixed ? (
                 <>
                   Once Stripe confirms payment, your logo stays on this spot for{" "}
@@ -268,16 +266,16 @@ export default function SponsorCheckoutDialog({
                   checked before checkout.
                 </>
               )}
-              <span className="mt-2 block text-headings/75">
-                ✦ Sponsor perk: You&apos;ll also get a little Mio mystery care
+              <span className="mt-2 block text-mio-ink">
+                Sponsor perk: You&apos;ll also get a little Mio mystery care
                 package. We&apos;ll use this email to arrange delivery after
                 checkout — no newsletter.
               </span>
             </div>
-            <div className="space-y-2 rounded-xl border border-body/10 bg-primary-900/35 p-3 font-text text-xs leading-relaxed text-body/65">
+            <div className="space-y-2 rounded-card border border-mio-border bg-mio-bg p-3 font-text text-xs leading-relaxed text-mio-ink-muted">
               <label className="flex items-start gap-2.5">
                 <input
-                  className="mt-0.5 size-4 shrink-0 accent-highlight-cyan"
+                  className="mt-0.5 size-4 shrink-0 accent-mio-accent"
                   name="businessConfirmation"
                   required
                   type="checkbox"
@@ -290,7 +288,7 @@ export default function SponsorCheckoutDialog({
               </label>
               <label className="flex items-start gap-2.5">
                 <input
-                  className="mt-0.5 size-4 shrink-0 accent-highlight-cyan"
+                  className="mt-0.5 size-4 shrink-0 accent-mio-accent"
                   name="termsAccepted"
                   required
                   type="checkbox"
@@ -299,7 +297,7 @@ export default function SponsorCheckoutDialog({
                 <span>
                   Ich akzeptiere die{" "}
                   <Link
-                    className="text-highlight-cyan underline underline-offset-2"
+                    className="text-mio-accent-ink underline underline-offset-2"
                     href="/terms-and-conditions"
                     target="_blank"
                   >
@@ -307,7 +305,7 @@ export default function SponsorCheckoutDialog({
                   </Link>{" "}
                   und habe den{" "}
                   <Link
-                    className="text-highlight-cyan underline underline-offset-2"
+                    className="text-mio-accent-ink underline underline-offset-2"
                     href="/privacy-policy"
                     target="_blank"
                   >
@@ -318,7 +316,7 @@ export default function SponsorCheckoutDialog({
               </label>
               <label className="flex items-start gap-2.5">
                 <input
-                  className="mt-0.5 size-4 shrink-0 accent-highlight-cyan"
+                  className="mt-0.5 size-4 shrink-0 accent-mio-accent"
                   name={
                     isFixed ? "fixedTermConfirmation" : "outbidConfirmation"
                   }
@@ -345,12 +343,12 @@ export default function SponsorCheckoutDialog({
               </label>
             </div>
             {error && (
-              <p className="rounded-lg border border-highlight-magenta/30 bg-highlight-magenta/10 px-3 py-2 font-text text-sm text-highlight-magenta">
+              <p className="rounded-md border border-mio-danger px-3 py-2 font-text text-sm text-mio-danger">
                 {error}
               </p>
             )}
             <button
-              className="mt-auto rounded-lg bg-highlight-cyan px-5 py-3.5 font-subhead text-lg uppercase text-primary-900 transition hover:bg-highlight-green disabled:cursor-wait disabled:opacity-60"
+              className="mio-btn-primary mt-auto w-full py-3.5 text-lg disabled:cursor-wait disabled:opacity-60"
               disabled={isSubmitting}
               type="submit"
             >
@@ -360,7 +358,7 @@ export default function SponsorCheckoutDialog({
                   ? `Book for ${formatSponsorPrice(amount)}`
                   : `Outbid for ${formatSponsorPrice(amount)}`}
             </button>
-            <p className="text-center font-text text-[11px] text-body/35">
+            <p className="text-center font-text text-[11px] text-mio-ink-whisper">
               Verbindliche Zahlung im nächsten Schritt über Stripe
             </p>
           </div>

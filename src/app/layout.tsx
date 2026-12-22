@@ -1,6 +1,7 @@
 import "@/styles/globals.css";
 import Header from "./_components/header";
 import Footer from "./_components/footer";
+import MotionProvider from "./_components/motion-provider";
 
 import { Jersey_10, Russo_One, Roboto } from "next/font/google";
 
@@ -9,9 +10,24 @@ import { type Metadata } from "next";
 import { TRPCReactProvider } from "@/trpc/react";
 import { getSiteUrl, siteDescription, siteName } from "@/utils/site-metadata";
 
-const jersey = Jersey_10({ subsets: ["latin"], weight: "400" });
-const russo = Russo_One({ subsets: ["latin"], weight: "400" });
-const roboto = Roboto({ subsets: ["latin"], weight: ["400", "900"] });
+const jersey = Jersey_10({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-jersey",
+  display: "swap",
+});
+const russo = Russo_One({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-russo",
+  display: "swap",
+});
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -46,14 +62,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jersey.className} ${russo.className} ${roboto.className}`}
+      className={`${jersey.variable} ${russo.variable} ${roboto.variable}`}
     >
-      <body>
-        <TRPCReactProvider>
-          <Header />
-          {children}
-          <Footer />
-        </TRPCReactProvider>
+      <body className="bg-mio-bg font-text text-mio-ink antialiased">
+        <MotionProvider>
+          <TRPCReactProvider>
+            <Header />
+            {children}
+            <Footer />
+          </TRPCReactProvider>
+        </MotionProvider>
       </body>
     </html>
   );

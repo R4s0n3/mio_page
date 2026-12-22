@@ -35,39 +35,30 @@ type SponsorSpotProps = {
   variant: SponsorVariant;
 };
 
-const variantStyles: Record<
-  SponsorVariant,
-  { shell: string; logo: string; accent: string }
-> = {
+const variantStyles: Record<SponsorVariant, { shell: string; logo: string }> = {
   billboard: {
-    shell: "mx-auto h-44 w-full max-w-4xl rounded-2xl sm:h-48",
+    shell: "mx-auto h-44 w-full max-w-4xl rounded-card sm:h-48",
     logo: "max-h-28 max-w-[72%] sm:max-h-32",
-    accent: "bg-highlight-magenta",
   },
   corner: {
-    shell: "h-40 w-full rounded-xl sm:h-44",
+    shell: "h-40 w-full rounded-card sm:h-44",
     logo: "max-h-24 max-w-[72%]",
-    accent: "bg-highlight-cyan",
   },
   strip: {
-    shell: "mx-auto h-24 w-full max-w-5xl rounded-xl sm:h-28",
+    shell: "mx-auto h-24 w-full max-w-5xl rounded-card sm:h-28",
     logo: "max-h-14 max-w-[62%] sm:max-h-16",
-    accent: "bg-highlight-green",
   },
   sidecar: {
-    shell: "h-44 w-full rounded-xl sm:h-48",
+    shell: "h-44 w-full rounded-card sm:h-48",
     logo: "max-h-28 max-w-[74%]",
-    accent: "bg-highlight-magenta",
   },
   banner: {
-    shell: "mx-auto h-28 w-full max-w-4xl rounded-2xl sm:h-32",
+    shell: "mx-auto h-28 w-full max-w-4xl rounded-card sm:h-32",
     logo: "max-h-20 max-w-[68%] sm:max-h-24",
-    accent: "bg-highlight-cyan",
   },
   stamp: {
-    shell: "h-32 w-full rounded-lg sm:h-36",
+    shell: "h-32 w-full rounded-card sm:h-36",
     logo: "max-h-20 max-w-[68%]",
-    accent: "bg-highlight-green",
   },
 };
 
@@ -78,7 +69,7 @@ function nextBidAmount(slot: SponsorSlot) {
 }
 
 const pricePillClass =
-  "absolute bottom-2 right-2 z-20 max-w-[calc(100%-1rem)] rounded-full border border-body/10 bg-primary-900/80 px-2.5 py-1.5 text-right font-text text-[9px] uppercase tracking-wide text-body/55 opacity-70 backdrop-blur transition hover:border-body/25 hover:text-headings focus:opacity-100 sm:translate-y-0.5 sm:opacity-35 sm:group-hover:translate-y-0 sm:group-hover:opacity-100";
+  "absolute bottom-2 right-2 z-20 max-w-[calc(100%-1rem)] rounded-full border border-mio-border bg-mio-bg px-2.5 py-1.5 text-right font-text text-[9px] uppercase tracking-wide text-mio-ink-whisper opacity-80 transition-colors duration-mio hover:border-mio-accent hover:text-mio-ink focus:opacity-100 sm:opacity-50 sm:group-hover:opacity-100";
 
 export default function SponsorSpot({ placement, variant }: SponsorSpotProps) {
   const { data: slots, isLoading } = api.sponsor.getSlots.useQuery();
@@ -96,7 +87,7 @@ export default function SponsorSpot({ placement, variant }: SponsorSpotProps) {
     return (
       <div
         aria-hidden="true"
-        className={`animate-pulse border border-body/[0.06] bg-white/[0.015] ${styles.shell}`}
+        className={`animate-pulse border border-mio-border bg-mio-surface-1 ${styles.shell}`}
       />
     );
   }
@@ -109,11 +100,11 @@ export default function SponsorSpot({ placement, variant }: SponsorSpotProps) {
   return (
     <>
       <article
-        className={`group relative overflow-hidden border bg-white/[0.015] transition duration-300 hover:border-body/20 hover:bg-white/[0.025] ${slot.currentBid ? "border-body/[0.08]" : "border-dashed border-body/[0.12]"} ${styles.shell}`}
+        className={`group relative overflow-hidden border bg-mio-surface-1 transition-colors duration-mio hover:border-mio-accent ${slot.currentBid ? "border-mio-border" : "border-dashed border-mio-border-strong"} ${styles.shell}`}
       >
-        <div className="absolute left-3 top-2.5 z-10 flex items-center gap-1.5 opacity-40 transition group-hover:opacity-70">
-          <span className={`size-1 rounded-full ${styles.accent}`} />
-          <span className="font-text text-[8px] uppercase tracking-[0.2em] text-body/50">
+        <div className="absolute left-3 top-2.5 z-10 flex items-center gap-1.5">
+          <span className="size-1 rounded-full bg-mio-ink-whisper" />
+          <span className="font-text text-[8px] uppercase tracking-[0.2em] text-mio-ink-whisper">
             Ad
           </span>
         </div>
@@ -130,11 +121,11 @@ export default function SponsorSpot({ placement, variant }: SponsorSpotProps) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               alt={`${slot.currentBid.advertiserName} logo`}
-              className={`object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.55)] transition duration-300 group-hover:scale-[1.04] ${styles.logo}`}
+              className={`object-contain transition-transform duration-mio group-hover:scale-[1.02] ${styles.logo}`}
               src={logoFailed ? "/SVG/logo.svg" : slot.currentBid.logoUrl}
               onError={() => setLogoFailed(true)}
             />
-            <ArrowTopRightOnSquareIcon className="absolute right-3 top-3 size-3.5 text-body/0 transition group-hover:text-body/35" />
+            <ArrowTopRightOnSquareIcon className="absolute right-3 top-3 size-3.5 text-mio-ink-whisper opacity-0 transition-opacity duration-mio group-hover:opacity-100" />
           </a>
         ) : (
           <button
@@ -143,7 +134,7 @@ export default function SponsorSpot({ placement, variant }: SponsorSpotProps) {
                 ? `Book ${slot.name} sponsor placement`
                 : `Claim ${slot.name} sponsor placement`
             }
-            className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-body/25 transition hover:text-body/45"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-mio-ink-whisper transition-colors duration-mio hover:text-mio-ink-muted"
             onClick={() => setCheckoutOpen(true)}
             type="button"
           >

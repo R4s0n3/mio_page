@@ -6,33 +6,36 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: {
-          900: "#000000",
-          800: "#0a0a0a",
-          700: "#1a1a1a",
-        },
-        secondary: {
-          900: "#111827",
-          800: "#1f2937",
-        },
-        surface: {
-          DEFAULT: "#18181b",
-          100: "#27272a",
-          200: "#3f3f46",
-        },
-        headings: "#f8fafc",
-        body: "#e4e4e7",
-        accent: "#8b5cf6",
-        highlight: {
-          green: "#32CD32", // Lime Green
-          cyan: "#00CED1", // Dark Turquoise
-          magenta: "#FF1493", // Deep Pink
+        mio: {
+          bg: "oklch(var(--mio-bg-channels) / <alpha-value>)",
+          "surface-1": "oklch(var(--mio-surface-1-channels) / <alpha-value>)",
+          "surface-2": "oklch(var(--mio-surface-2-channels) / <alpha-value>)",
+          "surface-3": "oklch(var(--mio-surface-3-channels) / <alpha-value>)",
+          border: "oklch(var(--mio-border-channels) / <alpha-value>)",
+          "border-strong":
+            "oklch(var(--mio-border-strong-channels) / <alpha-value>)",
+          ink: "oklch(var(--mio-ink-channels) / <alpha-value>)",
+          "ink-muted": "oklch(var(--mio-ink-muted-channels) / <alpha-value>)",
+          "ink-whisper":
+            "oklch(var(--mio-ink-whisper-channels) / <alpha-value>)",
+          accent: "oklch(var(--mio-accent-channels) / <alpha-value>)",
+          "accent-strong":
+            "oklch(var(--mio-accent-strong-channels) / <alpha-value>)",
+          "accent-ink": "oklch(var(--mio-accent-ink-channels) / <alpha-value>)",
+          "on-accent": "oklch(var(--mio-on-accent-channels) / <alpha-value>)",
+          danger: "oklch(var(--mio-danger-channels) / <alpha-value>)",
         },
       },
       fontFamily: {
-        headline: ["var(--font-jersey-mono)", ...fontFamily.sans],
-        subhead: ["var(--font-russo-sans)", ...fontFamily.sans],
-        text: ["var(--font-roboto-sans)", ...fontFamily.sans],
+        headline: ["var(--font-jersey)", ...fontFamily.sans],
+        subhead: ["var(--font-russo)", ...fontFamily.sans],
+        text: ["var(--font-roboto)", ...fontFamily.sans],
+      },
+      borderRadius: {
+        card: "6px",
+      },
+      transitionDuration: {
+        mio: "180ms",
       },
     },
   },

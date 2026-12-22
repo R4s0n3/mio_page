@@ -1,6 +1,7 @@
 import { HydrateClient } from "@/trpc/server";
 import { pageMetadata } from "@/utils/site-metadata";
 import ProjectsPageView from "./projects-page-view";
+import SectionHeading from "../_components/section-heading";
 
 export const metadata = pageMetadata({
   title: "Projects",
@@ -12,13 +13,16 @@ export const metadata = pageMetadata({
 export default async function ProjectsPage() {
   return (
     <HydrateClient>
-      <main className="flex min-h-screen flex-col items-center bg-gradient-to-b from-primary-800 to-primary-900 py-20 font-subhead text-headings">
+      <main className="mio-page py-20">
         <section className="container flex flex-col gap-8 px-4 pt-16">
           <div className="flex flex-col gap-4">
-            <h1 className="font-headline text-5xl font-extrabold text-highlight-cyan underline underline-offset-8 sm:text-[5rem]">
-              PROJECTS
-            </h1>
-            <p className="w-full max-w-2xl font-text">
+            <SectionHeading
+              as="h1"
+              index="01"
+              kicker="Archive"
+              title="PROJECTS"
+            />
+            <p className="w-full max-w-2xl font-text leading-7 text-mio-ink-muted">
               Explore the public projects from Mio Mideal, from recent releases
               to earlier work shaped by design, technology, and creative
               collaboration.

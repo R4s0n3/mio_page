@@ -17,18 +17,18 @@ export default async function Header() {
   }
 
   return (
-    <header className="fixed top-0 z-50 flex w-full items-center justify-center bg-primary-900 p-1 font-headline text-xl text-headings">
+    <header className="fixed top-0 z-50 flex w-full items-center justify-center border-b border-mio-border bg-mio-bg/95 p-2 font-headline text-xl text-mio-ink backdrop-blur-sm">
       <div className="container flex justify-between px-4">
         <div className="flex gap-4">
-          <Link href="/">
-            <GlobeAltIcon className="size-6" />
+          <Link href="/" aria-label="Mio Mideal home">
+            <GlobeAltIcon className="size-6 transition-colors duration-mio hover:text-mio-accent" />
           </Link>
         </div>
         <div className="flex gap-4">{navLinks.map(createNavLinks)}</div>
         <div className="flex gap-4">
           <CartIcon />
           <Link href="/#merch" aria-label="Shop">
-            <BuildingStorefrontIcon className="size-6" />
+            <BuildingStorefrontIcon className="size-6 transition-colors duration-mio hover:text-mio-accent" />
           </Link>
         </div>
       </div>
@@ -40,7 +40,7 @@ function NavLink(props: { label: string; href: string }) {
   const { label, href } = props;
   return (
     <Link
-      className="uppercase transition duration-300 hover:text-accent"
+      className="uppercase tracking-wide transition-colors duration-mio hover:text-mio-accent"
       href={href}
     >
       {label}

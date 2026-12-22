@@ -35,7 +35,9 @@ export default function TermsAndConditions() {
       </LegalSection>
 
       <section>
-        <h2 className="font-headline text-3xl text-accent">A. Onlineshop</h2>
+        <h2 className="font-headline text-3xl text-mio-accent-ink">
+          A. Onlineshop
+        </h2>
       </section>
 
       <LegalSection title="2. Vertragsschluss">
@@ -112,7 +114,7 @@ export default function TermsAndConditions() {
       </LegalSection>
 
       <section>
-        <h2 className="font-headline text-3xl text-accent">
+        <h2 className="font-headline text-3xl text-mio-accent-ink">
           B. Sponsor- und Werbeplätze
         </h2>
       </section>

@@ -23,7 +23,6 @@ export default function CartPage() {
   const [termsAccepted, setTermsAccepted] = useState(false);
 
   useEffect(() => {
-    // Simulate loading for better UX
     const timer = setTimeout(() => {
       setCart(cartUtils.getCart());
       setIsLoading(false);
@@ -90,24 +89,20 @@ export default function CartPage() {
 
   if (cart.items.length === 0) {
     return (
-      <main className="flex size-full min-h-screen flex-col items-center justify-center bg-primary-900">
-        <section className="container size-full bg-primary-900 px-4 py-8">
+      <main className="mio-page justify-center">
+        <section className="container size-full px-4 py-8">
           <div className="mx-auto max-w-4xl text-center">
-            <h1 className="gradient-text mb-8 font-headline text-4xl lg:text-5xl">
+            <h1 className="mb-8 font-headline text-4xl text-mio-ink lg:text-5xl">
               Your Cart
             </h1>
-            <div className="rounded-lg border border-secondary-800/20 bg-surface-100 p-12">
-              <div className="mb-4 text-6xl">🛒</div>
-              <h2 className="mb-4 font-subhead text-2xl text-headings">
+            <div className="rounded-card border border-mio-border bg-mio-surface-1 p-12">
+              <h2 className="mb-4 font-subhead text-2xl text-mio-ink">
                 Your cart is empty
               </h2>
-              <p className="mb-8 text-body">
+              <p className="mb-8 text-mio-ink-muted">
                 Looks like you haven&apos;t added anything to your cart yet.
               </p>
-              <Link
-                href="/#merch"
-                className="inline-flex rounded-lg bg-accent px-6 py-3 font-subhead text-primary-900 transition-colors duration-200 hover:bg-accent/80"
-              >
+              <Link href="/#merch" className="mio-btn-primary">
                 Continue Shopping
               </Link>
             </div>
@@ -124,35 +119,31 @@ export default function CartPage() {
   );
 
   return (
-    <main className="flex size-full min-h-screen flex-col items-center justify-center gap-2 bg-primary-900">
-      <section className="container flex size-full flex-col items-center justify-center gap-2 bg-primary-900 px-4 py-8">
-        <div className="mx-auto max-w-4xl">
-          <h1 className="gradient-text mb-8 font-headline text-4xl lg:text-5xl">
+    <main className="mio-page justify-center gap-2">
+      <section className="container flex size-full flex-col items-center justify-center gap-2 px-4 py-8">
+        <div className="mx-auto w-full max-w-4xl">
+          <h1 className="mb-8 font-headline text-4xl text-mio-ink lg:text-5xl">
             Your Cart ({totalItems} {totalItems === 1 ? "item" : "items"})
           </h1>
 
           <div className="grid gap-8 lg:grid-cols-3">
-            {/* Cart Items */}
             <div className="space-y-4 lg:col-span-2">
               {cart.items.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-lg border border-secondary-800/20 bg-surface-100 p-4"
+                  className="rounded-card border border-mio-border bg-mio-surface-1 p-4"
                 >
                   <div className="flex gap-4">
                     <CartItemImage item={item} />
 
-                    {/* Product Details */}
                     <div className="flex-1">
-                      <h3 className="font-subhead text-headings">
-                        {item.name}
-                      </h3>
-                      <p className="text-sm text-body/60">
+                      <h3 className="font-subhead text-mio-ink">{item.name}</h3>
+                      <p className="text-sm text-mio-ink-whisper">
                         {item.typeName}
                         {item.size && ` • Size: ${item.size}`}
                       </p>
                       <div className="mt-2 flex items-center justify-between">
-                        <span className="font-subhead text-headings">
+                        <span className="font-subhead tabular-nums text-mio-ink">
                           €{(item.price / 100).toFixed(2)}
                         </span>
                         <div className="flex items-center gap-2">
@@ -160,25 +151,25 @@ export default function CartPage() {
                             onClick={() =>
                               handleUpdateQuantity(item.id, item.quantity - 1)
                             }
-                            className="rounded border border-secondary-800/20 bg-surface px-2 py-1 text-headings hover:bg-surface-100 disabled:opacity-50"
+                            className="rounded-md border border-mio-border bg-mio-bg px-2 py-1 text-mio-ink transition-colors duration-mio hover:border-mio-accent disabled:opacity-50"
                             disabled={item.quantity <= 1}
                           >
                             -
                           </button>
-                          <span className="min-w-[2rem] text-center text-body">
+                          <span className="min-w-[2rem] text-center tabular-nums text-mio-ink-muted">
                             {item.quantity}
                           </span>
                           <button
                             onClick={() =>
                               handleUpdateQuantity(item.id, item.quantity + 1)
                             }
-                            className="rounded border border-secondary-800/20 bg-surface px-2 py-1 text-headings hover:bg-surface-100"
+                            className="rounded-md border border-mio-border bg-mio-bg px-2 py-1 text-mio-ink transition-colors duration-mio hover:border-mio-accent"
                           >
                             +
                           </button>
                           <button
                             onClick={() => handleRemoveItem(item.id)}
-                            className="ml-2 text-red-400 hover:text-red-300"
+                            className="ml-2 text-mio-ink-muted transition-colors duration-mio hover:text-mio-ink"
                           >
                             Remove
                           </button>
@@ -186,9 +177,8 @@ export default function CartPage() {
                       </div>
                     </div>
 
-                    {/* Item Total */}
                     <div className="text-right">
-                      <div className="font-subhead text-headings">
+                      <div className="font-subhead tabular-nums text-mio-ink">
                         €{((item.price * item.quantity) / 100).toFixed(2)}
                       </div>
                     </div>
@@ -197,34 +187,37 @@ export default function CartPage() {
               ))}
             </div>
 
-            {/* Order Summary */}
             <div className="lg:col-span-1">
-              <div className="rounded-lg border border-secondary-800/20 bg-surface-100 p-6">
-                <h2 className="mb-4 font-subhead text-headings">
+              <div className="rounded-card border border-mio-border bg-mio-surface-1 p-6">
+                <h2 className="mb-4 font-subhead text-mio-ink">
                   Order Summary
                 </h2>
 
                 <div className="mb-4 space-y-2">
-                  <div className="flex justify-between text-body">
+                  <div className="flex justify-between text-mio-ink-muted">
                     <span>Subtotal</span>
-                    <span>€{(totalPrice / 100).toFixed(2)}</span>
+                    <span className="tabular-nums">
+                      €{(totalPrice / 100).toFixed(2)}
+                    </span>
                   </div>
-                  <div className="flex justify-between text-body">
+                  <div className="flex justify-between text-mio-ink-muted">
                     <span>Versand</span>
                     <span>Kostenlos</span>
                   </div>
-                  <div className="border-t border-secondary-800/20 pt-2">
-                    <div className="flex justify-between font-subhead text-headings">
+                  <div className="border-t border-mio-border pt-2">
+                    <div className="flex justify-between font-subhead text-mio-ink">
                       <span>Total</span>
-                      <span>€{(totalPrice / 100).toFixed(2)}</span>
+                      <span className="tabular-nums">
+                        €{(totalPrice / 100).toFixed(2)}
+                      </span>
                     </div>
                   </div>
                 </div>
 
-                <label className="mb-4 flex items-start gap-3 text-xs leading-relaxed text-body/70">
+                <label className="mb-4 flex items-start gap-3 text-xs leading-relaxed text-mio-ink-muted">
                   <input
                     checked={termsAccepted}
-                    className="mt-0.5 size-4 shrink-0 accent-accent"
+                    className="mt-0.5 size-4 shrink-0 accent-mio-accent"
                     onChange={(event) => setTermsAccepted(event.target.checked)}
                     required
                     type="checkbox"
@@ -232,7 +225,7 @@ export default function CartPage() {
                   <span>
                     Ich akzeptiere die{" "}
                     <Link
-                      className="text-accent underline underline-offset-2"
+                      className="text-mio-accent-ink underline underline-offset-2"
                       href="/terms-and-conditions"
                       target="_blank"
                     >
@@ -240,7 +233,7 @@ export default function CartPage() {
                     </Link>{" "}
                     und habe die{" "}
                     <Link
-                      className="text-accent underline underline-offset-2"
+                      className="text-mio-accent-ink underline underline-offset-2"
                       href="/privacy-policy"
                       target="_blank"
                     >
@@ -248,7 +241,7 @@ export default function CartPage() {
                     </Link>{" "}
                     sowie die{" "}
                     <Link
-                      className="text-accent underline underline-offset-2"
+                      className="text-mio-accent-ink underline underline-offset-2"
                       href="/right-of-withdrawal"
                       target="_blank"
                     >
@@ -261,26 +254,23 @@ export default function CartPage() {
                 <button
                   onClick={handleCheckout}
                   disabled={isCheckingOut || !termsAccepted}
-                  className="w-full rounded-lg bg-accent px-6 py-3 font-subhead text-primary-900 transition-colors duration-200 hover:bg-accent/80 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mio-btn-primary w-full disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isCheckingOut ? (
                     <span className="flex items-center justify-center gap-2">
-                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-primary-900 border-t-transparent"></div>
+                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-mio-bg border-t-transparent"></div>
                       Processing...
                     </span>
                   ) : (
                     "Weiter zum sicheren Checkout"
                   )}
                 </button>
-                <p className="mt-2 text-center text-[11px] leading-relaxed text-body/45">
+                <p className="mt-2 text-center text-[11px] leading-relaxed text-mio-ink-whisper">
                   Die verbindliche, zahlungspflichtige Bestellung schließen Sie
                   im nächsten Schritt bei Stripe ab.
                 </p>
 
-                <Link
-                  href="/#merch"
-                  className="mt-3 block w-full rounded-lg border border-secondary-800/20 bg-surface px-6 py-3 text-center font-subhead text-headings transition-colors duration-200 hover:bg-surface-100"
-                >
+                <Link href="/#merch" className="mio-btn-secondary mt-3 w-full">
                   Continue Shopping
                 </Link>
               </div>
@@ -295,7 +285,7 @@ export default function CartPage() {
 function CartItemImage({ item }: { item: CartItem }) {
   if (!item.images?.length) {
     return (
-      <div className="relative aspect-square w-20 overflow-hidden rounded-lg border border-secondary-800/20 bg-surface">
+      <div className="relative aspect-square w-20 overflow-hidden rounded-card border border-mio-border bg-mio-surface-2">
         {item.image ? (
           <FallbackImage
             src={item.image}
@@ -305,8 +295,8 @@ function CartItemImage({ item }: { item: CartItem }) {
             sizes="80px"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-body/30">
-            📦
+          <div className="flex h-full w-full items-center justify-center text-mio-ink-whisper">
+            —
           </div>
         )}
       </div>
@@ -327,7 +317,7 @@ function CartItemGallery({ name, images }: { name: string; images: string[] }) {
 
   if (count < 2 || !image) {
     return (
-      <div className="relative aspect-square w-20 overflow-hidden rounded-lg border border-secondary-800/20 bg-surface">
+      <div className="relative aspect-square w-20 overflow-hidden rounded-card border border-mio-border bg-mio-surface-2">
         <FallbackImage
           src={image}
           alt={name}
@@ -345,7 +335,7 @@ function CartItemGallery({ name, images }: { name: string; images: string[] }) {
       <div
         aria-label={`${name} photos`}
         aria-roledescription="carousel"
-        className="relative aspect-square w-20 overflow-hidden rounded-lg border border-secondary-800/20 bg-surface"
+        className="relative aspect-square w-20 overflow-hidden rounded-card border border-mio-border bg-mio-surface-2"
         onKeyDown={onKeyDown}
         role="group"
         tabIndex={0}
@@ -366,7 +356,7 @@ function CartItemGallery({ name, images }: { name: string; images: string[] }) {
         index={index}
         name={name}
         onSelect={select}
-        thumbClassName="relative size-8 shrink-0 overflow-hidden rounded border bg-surface"
+        thumbClassName="relative size-8 shrink-0 overflow-hidden rounded border bg-mio-surface-2"
       />
     </div>
   );

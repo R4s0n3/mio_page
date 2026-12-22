@@ -53,10 +53,10 @@ function CreatorsItem(props: CreatorsItemProps) {
   const { item } = props;
 
   return (
-    <div className="group relative flex flex-1 flex-wrap gap-8 rounded border-2 border-secondary-800/20 bg-secondary-800/20 p-8 font-subhead text-2xl">
+    <div className="group relative flex flex-1 flex-wrap gap-8 rounded-card border border-mio-border bg-mio-surface-1 p-8 font-subhead text-2xl text-mio-ink">
       <div className="flex flex-1 flex-col gap-8">
         <h2 className="font-headline text-6xl md:text-9xl">{item.name}</h2>
-        <h5>{item.title}</h5>
+        <h5 className="text-mio-ink-muted">{item.title}</h5>
       </div>
       <div className="flex flex-1 justify-end">
         <div className="relative size-24 md:size-32">
@@ -71,20 +71,20 @@ function CreatorsItem(props: CreatorsItemProps) {
       </div>
       <div className="flex basis-full gap-4">
         {Object.entries(item).map(([keyName, keyValue]) => {
-          if (!keyValue) return null; // Skip if value is null
+          if (!keyValue) return null;
           if (keyName === "title" || keyName === "name" || keyName === "sig")
             return null;
           return (
             <Link
               key={keyName}
               href={keyName === "email" ? `mailto:${keyValue}` : keyValue}
-              className="relative size-6"
+              className="relative size-6 opacity-80 transition-opacity duration-mio hover:opacity-100"
               aria-label={`Link to ${keyName}`}
             >
               <Image
                 fill
-                src={`assets/social-media/${keyName}.svg`} // or your preferred path/extension
-                alt={keyName} // Always good to include alt text
+                src={`assets/social-media/${keyName}.svg`}
+                alt={keyName}
               />
             </Link>
           );

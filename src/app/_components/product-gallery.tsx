@@ -148,7 +148,7 @@ export function ProductGalleryThumbs({
             aria-label={`Show ${name} image ${idx + 1} of ${images.length}`}
             aria-pressed={selected}
             className={`${thumbClassName} ${
-              selected ? "border-accent" : "border-secondary-800/40"
+              selected ? "border-mio-accent" : "border-mio-border"
             }`}
             onClick={(event) => {
               event.preventDefault();

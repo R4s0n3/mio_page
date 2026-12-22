@@ -29,7 +29,7 @@ export default function FallbackImage({
   if (!trimmed || failed) {
     if (fill) {
       return (
-        <div className="absolute inset-0 flex items-center justify-center bg-secondary-800/30">
+        <div className="absolute inset-0 flex items-center justify-center bg-mio-surface-2">
           <Image
             src={FALLBACK_SRC}
             alt={alt}
@@ -42,7 +42,7 @@ export default function FallbackImage({
     }
 
     return (
-      <div className="flex size-full items-center justify-center bg-secondary-800/30">
+      <div className="flex size-full items-center justify-center bg-mio-surface-2">
         <Image
           src={FALLBACK_SRC}
           alt={alt}

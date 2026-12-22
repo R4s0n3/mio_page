@@ -13,7 +13,6 @@ export default function SingleView({ pid }: { pid?: string }) {
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
 
-  // Common size options
   const sizeOptions = ["XS", "S", "M", "L", "XL", "XXL"];
   const fetchedView = api.product.getView.useQuery(
     { id: pid ?? "" },
@@ -50,7 +49,6 @@ export default function SingleView({ pid }: { pid?: string }) {
         size,
       );
 
-      // Dispatch custom event to notify other components
       window.dispatchEvent(new Event("cartUpdated"));
 
       setIsAddingToCart(false);
@@ -77,54 +75,47 @@ export default function SingleView({ pid }: { pid?: string }) {
   return (
     <section className="container mx-auto size-full min-w-0 max-w-full px-4 py-8">
       <div className="mx-auto grid w-full min-w-0 max-w-6xl gap-8 lg:grid-cols-2">
-        {/* Product Image */}
         <ProductImages name={name} images={images} />
-        {/* Product Details */}
         <div className="flex flex-col gap-6">
-          {/* Product Name */}
-          <h1 className="gradient-text font-headline text-4xl lg:text-6xl">
+          <h1 className="font-headline text-4xl text-mio-ink lg:text-6xl">
             {name}
           </h1>
 
-          {/* Product Type Badge */}
           {type && (
             <div className="inline-flex items-center gap-2">
-              <span className="rounded-full bg-accent/20 px-3 py-1 font-subhead text-sm text-accent">
+              <span className="rounded-full border border-mio-border px-3 py-1 font-text text-xs uppercase tracking-wide text-mio-ink-muted">
                 {type.name}
               </span>
             </div>
           )}
 
-          {/* Price */}
           <div className="flex items-baseline gap-2">
-            <div className="font-subhead text-4xl text-headings">
+            <div className="font-subhead text-4xl tabular-nums text-mio-ink">
               €{(price / 100).toFixed(2)}
             </div>
-            <div className="text-sm text-body/60">EUR</div>
+            <div className="text-sm text-mio-ink-whisper">EUR</div>
           </div>
-          {/* Description */}
           {description && (
-            <div className="prose prose-invert max-w-none">
-              <h3 className="font-subhead text-headings">Description</h3>
-              <p className="whitespace-pre-wrap leading-relaxed text-body">
+            <div className="max-w-none">
+              <h3 className="font-subhead text-mio-ink">Description</h3>
+              <p className="whitespace-pre-wrap leading-relaxed text-mio-ink-muted">
                 {description}
               </p>
             </div>
           )}
 
-          {/* Size Selector */}
           {hasSizes && type.shippable && (
             <div className="space-y-3">
-              <span className="font-subhead text-headings">Size:</span>
+              <span className="font-subhead text-mio-ink">Size:</span>
               <div className="flex flex-wrap gap-2">
                 {sizeOptions.map((size) => (
                   <button
                     key={size}
                     onClick={() => setSelectedSize(size)}
-                    className={`rounded-lg border px-4 py-2 font-subhead transition-all duration-200 ${
+                    className={`rounded-md border px-4 py-2 font-subhead transition-colors duration-mio ${
                       selectedSize === size
-                        ? "border-accent bg-accent/20 text-accent"
-                        : "border-secondary-800/20 bg-surface text-headings hover:bg-surface-100"
+                        ? "border-mio-accent bg-mio-accent text-mio-on-accent"
+                        : "border-mio-border bg-mio-surface-1 text-mio-ink hover:border-mio-accent"
                     }`}
                   >
                     {size}
@@ -134,60 +125,56 @@ export default function SingleView({ pid }: { pid?: string }) {
             </div>
           )}
 
-          {/* Quantity Selector */}
           <div className="flex items-center gap-4">
-            <span className="font-subhead text-headings">Quantity:</span>
-            <div className="flex items-center rounded-lg border border-secondary-800/20 bg-surface">
+            <span className="font-subhead text-mio-ink">Quantity:</span>
+            <div className="flex items-center rounded-md border border-mio-border bg-mio-surface-1">
               <button
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                className="px-3 py-2 text-headings transition-colors hover:bg-surface-100 disabled:opacity-50"
+                className="px-3 py-2 text-mio-ink transition-colors duration-mio hover:bg-mio-surface-2 disabled:opacity-50"
                 disabled={quantity <= 1}
               >
                 -
               </button>
-              <span className="min-w-[3rem] px-4 py-2 text-center font-subhead text-headings">
+              <span className="min-w-[3rem] px-4 py-2 text-center font-subhead tabular-nums text-mio-ink">
                 {quantity}
               </span>
               <button
                 onClick={() => setQuantity(quantity + 1)}
-                className="px-3 py-2 text-headings transition-colors hover:bg-surface-100"
+                className="px-3 py-2 text-mio-ink transition-colors duration-mio hover:bg-mio-surface-2"
               >
                 +
               </button>
             </div>
           </div>
 
-          {/* Success Message */}
           {showSuccess && (
-            <div className="rounded-lg border border-highlight-green/30 bg-highlight-green/20 p-3 text-center">
-              <span className="font-subhead text-highlight-green">
-                ✓ Added to cart successfully!
+            <div className="rounded-md border border-mio-accent px-3 py-3 text-center">
+              <span className="font-subhead text-mio-accent-ink">
+                Added to cart successfully.
               </span>
             </div>
           )}
 
-          {/* Action Buttons */}
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
             <button
               onClick={handleAddToCart}
               disabled={isAddingToCart}
-              className="flex-1 rounded-lg bg-accent px-6 py-4 font-subhead text-primary-900 transition-all duration-200 hover:scale-105 hover:bg-accent/80 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+              className="mio-btn-primary flex-1 py-4 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isAddingToCart ? (
                 <span className="flex items-center justify-center gap-2">
-                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-primary-900 border-t-transparent"></div>
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-mio-bg border-t-transparent"></div>
                   adding...
                 </span>
               ) : (
-                "🛒 Add to Cart"
+                "Add to Cart"
               )}
             </button>
           </div>
 
-          {/* Trust Badges */}
           <div className="flex flex-wrap gap-3 pt-4">
-            <div className="flex items-center gap-2 text-xs text-body/60">
-              <span className="text-highlight-green">✓</span>
+            <div className="flex items-center gap-2 text-xs text-mio-ink-whisper">
+              <span className="text-mio-accent">✓</span>
               <span>Secure Payment</span>
             </div>
           </div>

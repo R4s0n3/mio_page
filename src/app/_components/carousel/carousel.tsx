@@ -49,10 +49,10 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
         <div className="embla__container">
           {slides.map((slide) => (
             <div
-              className="embla__slide group relative aspect-video min-w-0 flex-shrink-0 flex-grow-0 basis-full transform-gpu cursor-pointer overflow-hidden rounded border-2 border-secondary-800/20 bg-secondary-800/20 text-headings lg:basis-3/4"
+              className="embla__slide group relative aspect-video min-w-0 flex-shrink-0 flex-grow-0 basis-full transform-gpu cursor-pointer overflow-hidden rounded-card border border-mio-border bg-mio-surface-1 text-mio-ink transition-colors duration-mio hover:border-mio-accent lg:basis-3/4"
               key={slide.id}
             >
-              <div className="absolute z-20 size-full overflow-hidden rounded transition duration-500 group-hover:scale-105">
+              <div className="absolute z-20 size-full overflow-hidden">
                 <FallbackImage
                   fill
                   quality={100}
@@ -62,28 +62,30 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
                   alt={slide.name}
                 />
               </div>
-              <div className="embla__slide__number relative z-30 flex h-full flex-col justify-between p-8 pt-4">
-                <h2 className="font-headline text-5xl transition duration-300 group-hover:text-accent lg:text-9xl">
+              <div className="relative z-30 flex h-full flex-col justify-between p-5 sm:p-8">
+                <h2 className="w-fit rounded-card bg-mio-bg px-3 py-1 font-headline text-4xl text-mio-ink transition-colors duration-mio group-hover:text-mio-accent-ink sm:text-5xl lg:text-7xl">
                   {slide.type}
                 </h2>
-                <div className="hidden flex-col gap-5 lg:flex">
-                  <h5 className="font-subhead text-xl lg:text-3xl">
-                    {slide.name}
-                  </h5>
-                  <p className="w-full max-w-sm font-text text-sm lg:text-lg">
-                    {slide.description}
-                  </p>
-                </div>
-                <div className="flex justify-between">
-                  <h5 className="font-subhead text-3xl">
-                    {priceToDisplay(slide.price ?? 0).toFixed(2)}€
-                  </h5>
-                  <Link
-                    className="font-subhead text-3xl transition duration-300 group-hover:text-accent"
-                    href={`product/${slide.id}`}
-                  >
-                    Buy now
-                  </Link>
+                <div className="flex flex-col gap-3 rounded-card border border-mio-border bg-mio-bg p-4">
+                  <div className="hidden flex-col gap-2 lg:flex">
+                    <h5 className="font-subhead text-xl text-mio-ink lg:text-3xl">
+                      {slide.name}
+                    </h5>
+                    <p className="w-full max-w-sm font-text text-sm text-mio-ink-muted lg:text-base">
+                      {slide.description}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <h5 className="font-subhead text-2xl tabular-nums text-mio-ink sm:text-3xl">
+                      {priceToDisplay(slide.price ?? 0).toFixed(2)}€
+                    </h5>
+                    <Link
+                      className="font-subhead text-2xl text-mio-ink transition-colors duration-mio group-hover:text-mio-accent sm:text-3xl"
+                      href={`product/${slide.id}`}
+                    >
+                      Buy now
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -97,10 +99,11 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
           <NextButton onClick={onNextButtonClick} disabled={nextBtnDisabled} />
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-4">
+        <div className="flex flex-wrap items-center justify-end gap-2">
           {scrollSnaps.map((_, index) => (
             <DotButton
               key={index}
+              aria-label={`Go to merch slide ${index + 1}`}
               onClick={() => onDotButtonClick(index)}
               className={"embla__dot".concat(
                 index === selectedIndex ? "embla__dot--selected" : "",

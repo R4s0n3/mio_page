@@ -33,16 +33,16 @@ const legalLinks = [
 
 export default function Footer() {
   return (
-    <footer className="flex w-full items-center justify-center gap-8 bg-primary-900 p-8 font-sans text-headings">
+    <footer className="flex w-full items-center justify-center gap-8 border-t border-mio-border bg-mio-bg p-8 font-text text-mio-ink">
       <div className="container flex flex-col items-center justify-center gap-8">
-        <h5 className="w-full text-center font-subhead text-3xl uppercase">
+        <h5 className="w-full text-center font-subhead text-2xl uppercase tracking-wide text-mio-ink">
           Come hang with us!
         </h5>
         <div className="flex w-full items-center justify-center gap-4">
           {socialLinks.map((link) => (
             <Link key={link.id} href={link.link}>
               <Image
-                className="size-7"
+                className="size-7 opacity-80 transition-opacity duration-mio hover:opacity-100"
                 src={`/assets/social-media/${link.icon}.svg`}
                 alt={link.id}
                 width={50}
@@ -52,10 +52,10 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="flex flex-col gap-4 text-xs uppercase lg:flex-row">
+        <div className="flex flex-col gap-4 text-xs uppercase tracking-wide lg:flex-row">
           {legalLinks.map((link) => (
             <Link
-              className="text-center underline underline-offset-4 transition duration-300 hover:text-accent"
+              className="text-center text-mio-ink-muted underline underline-offset-4 transition-colors duration-mio hover:text-mio-accent"
               key={link.href}
               href={link.href}
             >
@@ -63,9 +63,9 @@ export default function Footer() {
             </Link>
           ))}
         </div>
-        <div>
-          <h3 className="gradient-text text-xs">© {year} Mio Mideal</h3>
-        </div>
+        <p className="font-text text-xs uppercase tracking-[0.18em] text-mio-ink-whisper">
+          © {year} Mio Mideal
+        </p>
       </div>
     </footer>
   );
