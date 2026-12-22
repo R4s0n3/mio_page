@@ -134,7 +134,7 @@ export default function SponsorCheckoutDialog({
     <div
       aria-labelledby="sponsor-checkout-title"
       aria-modal="true"
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-mio-bg/90 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[color-mix(in_srgb,var(--mio-bg)_90%,transparent)] p-4"
       role="dialog"
     >
       <button
@@ -159,7 +159,7 @@ export default function SponsorCheckoutDialog({
               MAKE THE SPOT YOURS.
             </h2>
             {isFixed && (
-              <p className="mt-2 max-w-md font-text text-sm normal-case tracking-normal tabular-nums text-mio-ink-muted">
+              <p className="mt-2 max-w-md font-text text-sm normal-case tabular-nums tracking-normal text-mio-ink-muted">
                 {formatSponsorPrice(slot.basePrice)} once for {termDays} days.
                 The spot stays yours until then and cannot be outbid.
               </p>

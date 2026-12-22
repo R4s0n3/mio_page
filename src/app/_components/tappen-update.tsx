@@ -21,7 +21,7 @@ export default function TappenUpdate() {
         <div className="relative grid items-center gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
           <TappenCardFan />
           <div className="flex min-w-0 flex-col gap-5">
-            <span className="holo-badge w-fit rounded-full border border-mio-accent/50 px-3 py-1 font-text text-[11px] uppercase tracking-[0.18em] text-mio-accent-ink">
+            <span className="holo-badge w-fit rounded-full border border-[color-mix(in_srgb,var(--mio-accent)_50%,transparent)] px-3 py-1 font-text text-[11px] uppercase tracking-[0.18em] text-mio-accent-ink">
               {tappenCopy.badge}
             </span>
             <h2

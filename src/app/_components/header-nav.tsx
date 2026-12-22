@@ -30,7 +30,7 @@ export default function HeaderNav() {
             key={item.label}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`relative uppercase tracking-wide transition-colors duration-mio after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:bg-[oklch(0.65_0.22_293_/_0.7)] after:transition-opacity after:duration-mio hover:text-mio-accent hover:after:opacity-100 focus-visible:text-mio-accent focus-visible:after:opacity-100 ${
+            className={`relative uppercase tracking-wide transition-colors duration-mio after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:bg-[color-mix(in_srgb,var(--mio-accent)_70%,transparent)] after:transition-opacity after:duration-mio hover:text-mio-accent hover:after:opacity-100 focus-visible:text-mio-accent focus-visible:after:opacity-100 ${
               active ? "text-mio-accent after:opacity-100" : "after:opacity-0"
             }`}
           >

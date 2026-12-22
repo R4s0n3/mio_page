@@ -46,7 +46,7 @@ export default function Footer() {
             Come hang with us!
           </h5>
           <div className="relative h-px w-full bg-mio-border">
-            <span className="absolute left-1/2 top-0 h-px w-12 -translate-x-1/2 bg-[oklch(0.65_0.22_293_/_0.7)]" />
+            <span className="absolute left-1/2 top-0 h-px w-12 -translate-x-1/2 bg-[color-mix(in_srgb,var(--mio-accent)_70%,transparent)]" />
           </div>
         </div>
         <div className="flex w-full items-center justify-center gap-4">

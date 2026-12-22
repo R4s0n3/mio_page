@@ -69,7 +69,7 @@ function nextBidAmount(slot: SponsorSlot) {
 }
 
 const pricePillClass =
-  "absolute bottom-2 right-2 z-20 max-w-[calc(100%-1rem)] rounded-full border border-mio-border bg-mio-bg px-2.5 py-1.5 text-right font-text text-[9px] uppercase tracking-wide tabular-nums text-mio-ink-whisper opacity-80 transition-colors duration-mio hover:border-[oklch(0.65_0.22_293_/_0.45)] hover:text-mio-ink focus:opacity-100 sm:opacity-50 sm:group-hover:opacity-100";
+  "absolute bottom-2 right-2 z-20 max-w-[calc(100%-1rem)] rounded-full border border-mio-border bg-mio-bg px-2.5 py-1.5 text-right font-text text-[9px] uppercase tracking-wide tabular-nums text-mio-ink-whisper opacity-80 transition-colors duration-mio hover:border-[color-mix(in_srgb,var(--mio-accent)_45%,transparent)] hover:text-mio-ink focus:opacity-100 sm:opacity-50 sm:group-hover:opacity-100";
 
 export default function SponsorSpot({ placement, variant }: SponsorSpotProps) {
   const { data: slots, isLoading } = api.sponsor.getSlots.useQuery();

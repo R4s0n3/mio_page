@@ -7,23 +7,20 @@ export default {
     extend: {
       colors: {
         mio: {
-          bg: "oklch(var(--mio-bg-channels) / <alpha-value>)",
-          "surface-1": "oklch(var(--mio-surface-1-channels) / <alpha-value>)",
-          "surface-2": "oklch(var(--mio-surface-2-channels) / <alpha-value>)",
-          "surface-3": "oklch(var(--mio-surface-3-channels) / <alpha-value>)",
-          border: "oklch(var(--mio-border-channels) / <alpha-value>)",
-          "border-strong":
-            "oklch(var(--mio-border-strong-channels) / <alpha-value>)",
-          ink: "oklch(var(--mio-ink-channels) / <alpha-value>)",
-          "ink-muted": "oklch(var(--mio-ink-muted-channels) / <alpha-value>)",
-          "ink-whisper":
-            "oklch(var(--mio-ink-whisper-channels) / <alpha-value>)",
-          accent: "oklch(var(--mio-accent-channels) / <alpha-value>)",
-          "accent-strong":
-            "oklch(var(--mio-accent-strong-channels) / <alpha-value>)",
-          "accent-ink": "oklch(var(--mio-accent-ink-channels) / <alpha-value>)",
-          "on-accent": "oklch(var(--mio-on-accent-channels) / <alpha-value>)",
-          danger: "oklch(var(--mio-danger-channels) / <alpha-value>)",
+          bg: "var(--mio-bg)",
+          "surface-1": "var(--mio-surface-1)",
+          "surface-2": "var(--mio-surface-2)",
+          "surface-3": "var(--mio-surface-3)",
+          border: "var(--mio-border)",
+          "border-strong": "var(--mio-border-strong)",
+          ink: "var(--mio-ink)",
+          "ink-muted": "var(--mio-ink-muted)",
+          "ink-whisper": "var(--mio-ink-whisper)",
+          accent: "var(--mio-accent)",
+          "accent-strong": "var(--mio-accent-strong)",
+          "accent-ink": "var(--mio-accent-ink)",
+          "on-accent": "var(--mio-on-accent)",
+          danger: "var(--mio-danger)",
         },
       },
       fontFamily: {

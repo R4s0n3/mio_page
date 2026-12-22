@@ -8,7 +8,7 @@ import HeaderNav from "./header-nav";
 
 export default async function Header() {
   return (
-    <header className="fixed top-0 z-50 flex w-full items-center justify-center border-b border-mio-border bg-mio-bg/95 p-2 font-headline text-xl text-mio-ink backdrop-blur-sm">
+    <header className="site-header fixed top-0 z-50 flex w-full items-center justify-center border-b border-mio-border bg-[color-mix(in_srgb,var(--mio-bg)_95%,transparent)] p-2 font-headline text-xl text-mio-ink backdrop-blur-sm">
       <div className="container flex justify-between px-4">
         <div className="flex gap-4">
           <Link href="/" aria-label="Mio Mideal home">

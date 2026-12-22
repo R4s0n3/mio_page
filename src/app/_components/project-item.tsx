@@ -38,10 +38,10 @@ export default function ProjectItem(project: ProjectItemProps) {
       whileHover={{ y: -2 }}
       whileFocus={{ y: -2 }}
       transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
-      className={`holo-foil group relative flex aspect-video w-full cursor-pointer flex-row-reverse items-center justify-between rounded-card border bg-mio-surface-1 p-4 text-left font-subhead text-2xl text-mio-ink transition-colors duration-mio hover:text-mio-accent-ink ${
+      className={`holo-foil group relative flex aspect-video w-full cursor-pointer flex-row-reverse items-center justify-between rounded-card border bg-mio-surface-1 p-4 text-left font-subhead text-2xl transition-colors duration-mio hover:text-mio-accent-ink ${
         project.isSelected
           ? "border-mio-accent text-mio-accent-ink"
-          : "border-mio-border"
+          : "border-mio-border text-mio-ink"
       }`}
       onPointerMove={(event) => {
         const rect = event.currentTarget.getBoundingClientRect();
@@ -56,7 +56,7 @@ export default function ProjectItem(project: ProjectItemProps) {
       }}
     >
       {project.badge ? (
-        <span className="holo-badge absolute left-3 top-3 z-30 rounded-full border border-mio-accent/50 px-2 py-1 font-text text-[11px] uppercase leading-none tracking-wide text-mio-accent-ink">
+        <span className="holo-badge absolute left-3 top-3 z-30 rounded-full border border-[color-mix(in_srgb,var(--mio-accent)_50%,transparent)] px-2 py-1 font-text text-[11px] uppercase leading-none tracking-wide text-mio-accent-ink">
           {project.badge}
         </span>
       ) : null}

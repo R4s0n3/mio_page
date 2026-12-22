@@ -26,37 +26,24 @@
   --mio-danger-channels: 0.78 0.08 25;
 
   --mio-bg: #010101;
-  --mio-bg: oklch(var(--mio-bg-channels));
   --mio-surface-1: #121212;
-  --mio-surface-1: oklch(var(--mio-surface-1-channels));
   --mio-surface-2: #1b1b1b;
-  --mio-surface-2: oklch(var(--mio-surface-2-channels));
   --mio-surface-3: #262626;
-  --mio-surface-3: oklch(var(--mio-surface-3-channels));
 
   --mio-border: #303030;
-  --mio-border: oklch(var(--mio-border-channels));
   --mio-border-strong: #484848;
-  --mio-border-strong: oklch(var(--mio-border-strong-channels));
 
   --mio-ink: #f5f5f5;
-  --mio-ink: oklch(var(--mio-ink-channels));
   --mio-ink-muted: #bebebe;
-  --mio-ink-muted: oklch(var(--mio-ink-muted-channels));
   --mio-ink-whisper: #8c8c8c;
-  --mio-ink-whisper: oklch(var(--mio-ink-whisper-channels));
 
   --mio-accent: #8b5cf6;
-  --mio-accent: oklch(var(--mio-accent-channels));
   --mio-accent-strong: #ab8bff;
-  --mio-accent-strong: oklch(var(--mio-accent-strong-channels));
   --mio-accent-ink: #bba7ff;
-  --mio-accent-ink: oklch(var(--mio-accent-ink-channels));
   --mio-on-accent: #f5f5f5;
-  --mio-on-accent: oklch(var(--mio-on-accent-channels));
+  --mio-accent-hover: #5b21b6;
 
   --mio-danger: #e8a0a0;
-  --mio-danger: oklch(var(--mio-danger-channels));
 
   --mio-grid-line: rgb(255 255 255 / 0.05);
   --mio-radius-card: 6px;
@@ -83,39 +70,64 @@
   --mio-danger-channels: 0.48 0.14 25;
 
   --mio-bg: #ffffff;
-  --mio-bg: oklch(var(--mio-bg-channels));
   --mio-surface-1: #f5f5f5;
-  --mio-surface-1: oklch(var(--mio-surface-1-channels));
   --mio-surface-2: #ebebeb;
-  --mio-surface-2: oklch(var(--mio-surface-2-channels));
   --mio-surface-3: #e0e0e0;
-  --mio-surface-3: oklch(var(--mio-surface-3-channels));
 
   --mio-border: #d4d4d4;
-  --mio-border: oklch(var(--mio-border-channels));
   --mio-border-strong: #a3a3a3;
-  --mio-border-strong: oklch(var(--mio-border-strong-channels));
 
   --mio-ink: #0a0a0a;
-  --mio-ink: oklch(var(--mio-ink-channels));
   --mio-ink-muted: #4d4d4d;
-  --mio-ink-muted: oklch(var(--mio-ink-muted-channels));
   --mio-ink-whisper: #696969;
-  --mio-ink-whisper: oklch(var(--mio-ink-whisper-channels));
 
   --mio-accent: #702cdb;
-  --mio-accent: oklch(var(--mio-accent-channels));
   --mio-accent-strong: #5b21b6;
-  --mio-accent-strong: oklch(var(--mio-accent-strong-channels));
   --mio-accent-ink: #5b21b6;
-  --mio-accent-ink: oklch(var(--mio-accent-ink-channels));
   --mio-on-accent: #ffffff;
-  --mio-on-accent: oklch(var(--mio-on-accent-channels));
+  --mio-accent-hover: #5b21b6;
 
   --mio-danger: #9f2d2d;
-  --mio-danger: oklch(var(--mio-danger-channels));
 
   --mio-grid-line: rgb(0 0 0 / 0.05);
+}
+
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --mio-bg: oklch(var(--mio-bg-channels));
+    --mio-surface-1: oklch(var(--mio-surface-1-channels));
+    --mio-surface-2: oklch(var(--mio-surface-2-channels));
+    --mio-surface-3: oklch(var(--mio-surface-3-channels));
+    --mio-border: oklch(var(--mio-border-channels));
+    --mio-border-strong: oklch(var(--mio-border-strong-channels));
+    --mio-ink: oklch(var(--mio-ink-channels));
+    --mio-ink-muted: oklch(var(--mio-ink-muted-channels));
+    --mio-ink-whisper: oklch(var(--mio-ink-whisper-channels));
+    --mio-accent: oklch(var(--mio-accent-channels));
+    --mio-accent-strong: oklch(var(--mio-accent-strong-channels));
+    --mio-accent-ink: oklch(var(--mio-accent-ink-channels));
+    --mio-on-accent: oklch(var(--mio-on-accent-channels));
+    --mio-accent-hover: oklch(0.45 0.2 293);
+    --mio-danger: oklch(var(--mio-danger-channels));
+  }
+
+  [data-theme="light"] {
+    --mio-bg: oklch(var(--mio-bg-channels));
+    --mio-surface-1: oklch(var(--mio-surface-1-channels));
+    --mio-surface-2: oklch(var(--mio-surface-2-channels));
+    --mio-surface-3: oklch(var(--mio-surface-3-channels));
+    --mio-border: oklch(var(--mio-border-channels));
+    --mio-border-strong: oklch(var(--mio-border-strong-channels));
+    --mio-ink: oklch(var(--mio-ink-channels));
+    --mio-ink-muted: oklch(var(--mio-ink-muted-channels));
+    --mio-ink-whisper: oklch(var(--mio-ink-whisper-channels));
+    --mio-accent: oklch(var(--mio-accent-channels));
+    --mio-accent-strong: oklch(var(--mio-accent-strong-channels));
+    --mio-accent-ink: oklch(var(--mio-accent-ink-channels));
+    --mio-on-accent: oklch(var(--mio-on-accent-channels));
+    --mio-accent-hover: oklch(0.4 0.2 293);
+    --mio-danger: oklch(var(--mio-danger-channels));
+  }
 }
 
 @layer base {
@@ -160,7 +172,7 @@
     top: 0;
     height: 1px;
     width: 3rem;
-    background: oklch(0.65 0.22 293 / 0.7);
+    background: color-mix(in srgb, var(--mio-accent) 70%, transparent);
   }
 
   .font-headline {
@@ -188,7 +200,7 @@
   }
 
   .mio-btn-primary:hover {
-    background: var(--mio-accent);
+    background: var(--mio-accent-hover);
     color: var(--mio-on-accent);
   }
 
@@ -393,6 +405,7 @@
     --mio-accent-strong: #000000;
     --mio-accent-ink: #000000;
     --mio-on-accent: #ffffff;
+    --mio-accent-hover: #000000;
     --mio-grid-line: transparent;
   }
 
@@ -402,7 +415,7 @@
     color: #000000 !important;
   }
 
-  header,
+  .site-header,
   footer,
   .tech-grid,
   .hero-logo-pixels {
@@ -412,5 +425,13 @@
   a {
     color: #000000 !important;
     text-decoration: underline;
+  }
+
+  .mio-btn-primary,
+  a.mio-btn-primary {
+    background: transparent !important;
+    color: #000000 !important;
+    border: 1px solid #000000;
+    text-decoration: none;
   }
 }
