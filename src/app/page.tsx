@@ -72,10 +72,10 @@ export default async function Home() {
                 ABOUT
               </h2>
               <p className="w-full max-w-md font-text">
-                Innovation is our craft. Through creativity and collaboration,
-                we shape ideas into experiences that inspire, engage, and
-                already make a difference in real-world scenarios. Every project
-                reflects our commitment to bold thinking, meticulous design, and
+                Innovation is my craft. Through creativity and curiosity, I
+                shape ideas into experiences that inspire, engage, and already
+                make a difference in real-world scenarios. Every project
+                reflects my commitment to bold thinking, meticulous design, and
                 a genuine passion for creating meaningful impact.
               </p>
             </div>
