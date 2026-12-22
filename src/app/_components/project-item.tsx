@@ -36,7 +36,6 @@ export default function ProjectItem(project: ProjectItemProps) {
       onClick={handleClick}
       aria-pressed={project.onSelect ? project.isSelected : undefined}
       whileHover={{ y: -2 }}
-      whileFocus={{ y: -2 }}
       transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
       className={`holo-foil group relative flex aspect-video w-full cursor-pointer flex-row-reverse items-center justify-between rounded-card border bg-mio-surface-1 p-4 text-left font-subhead text-2xl transition-colors duration-mio hover:text-mio-accent-ink ${
         project.isSelected

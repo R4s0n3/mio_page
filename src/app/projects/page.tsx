@@ -16,7 +16,7 @@ export default async function ProjectsPage() {
   return (
     <HydrateClient>
       <main className="mio-page py-20">
-        <section className="container relative flex flex-col gap-8 overflow-hidden px-4 pt-16">
+        <section className="container relative flex flex-col gap-8 px-4 pt-16">
           <TechGrid />
           <div className="relative flex flex-col gap-4">
             <AsciiAccent />

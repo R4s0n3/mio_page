@@ -64,7 +64,7 @@ export default function ProjectsPageView() {
       </div>
 
       {selectedProject ? (
-        <aside className="holo-foil fixed inset-x-4 top-10 z-40 flex max-h-[45vh] flex-col gap-4 overflow-y-auto rounded-card border border-mio-border bg-mio-bg p-5 lg:sticky lg:inset-x-auto lg:top-20 lg:z-auto lg:h-fit lg:max-h-none lg:min-h-64 lg:gap-5 lg:overflow-visible lg:bg-mio-surface-1 lg:p-6">
+        <aside className="holo-foil fixed inset-x-4 top-14 z-40 flex max-h-[45dvh] flex-col gap-4 overflow-y-auto rounded-card border border-mio-border bg-mio-bg p-5 lg:sticky lg:inset-x-auto lg:top-20 lg:z-auto lg:h-fit lg:max-h-none lg:min-h-64 lg:gap-5 lg:overflow-visible lg:bg-mio-surface-1 lg:p-6">
           <div className="flex items-center justify-between gap-4">
             <p className="mio-kicker">Project info</p>
             <button
