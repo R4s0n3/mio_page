@@ -9,6 +9,7 @@ import TappenUpdate from "./_components/tappen-update";
 import HeroLogo from "./_components/hero-logo";
 import SectionHeading from "./_components/section-heading";
 import TechGrid from "./_components/tech-grid";
+import HoloLiquidStage from "@/components/holo-liquid-stage";
 
 export default async function Home() {
   return (
@@ -24,6 +25,9 @@ export default async function Home() {
             <h1 className="font-headline text-5xl text-mio-ink sm:text-[5rem]">
               Mio Mideal
             </h1>
+          </div>
+          <div className="relative w-full">
+            <HoloLiquidStage />
           </div>
           <div id="sponsors" className="relative w-full scroll-mt-24">
             <SponsorSpot placement="HERO_BILLBOARD" variant="billboard" />

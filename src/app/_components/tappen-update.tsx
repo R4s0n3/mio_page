@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { tappenCopy, tappenLinks } from "@/content/tappen-update";
 import TechGrid from "./tech-grid";
+import HoloFoil from "./holo-foil";
 
 const solidLink =
   "inline-flex w-full items-center justify-center gap-3 rounded-full px-6 py-3 text-center font-subhead text-sm uppercase tracking-wide transition-colors duration-mio focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mio-accent sm:w-auto";
@@ -16,11 +17,11 @@ export default function TappenUpdate() {
       className="container relative scroll-mt-24 overflow-hidden px-4 py-8"
     >
       <TechGrid />
-      <div className="relative overflow-hidden rounded-card border border-mio-border bg-mio-surface-1 p-5 sm:p-8 lg:p-10">
+      <HoloFoil className="relative overflow-hidden rounded-card border border-mio-border bg-mio-surface-1 p-5 sm:p-8 lg:p-10">
         <div className="relative grid items-center gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
           <TappenCardFan />
           <div className="flex min-w-0 flex-col gap-5">
-            <span className="w-fit rounded-full border border-mio-border-strong px-3 py-1 font-text text-[11px] uppercase tracking-[0.18em] text-mio-ink-muted">
+            <span className="holo-badge w-fit rounded-full border border-mio-accent/50 px-3 py-1 font-text text-[11px] uppercase tracking-[0.18em] text-mio-accent-ink">
               {tappenCopy.badge}
             </span>
             <h2
@@ -35,7 +36,7 @@ export default function TappenUpdate() {
             <TappenActionLinks variant="solid" />
           </div>
         </div>
-      </div>
+      </HoloFoil>
     </section>
   );
 }

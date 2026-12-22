@@ -100,7 +100,18 @@ export default function SponsorSpot({ placement, variant }: SponsorSpotProps) {
   return (
     <>
       <article
-        className={`group relative overflow-hidden border bg-mio-surface-1 transition-colors duration-mio hover:border-mio-accent ${slot.currentBid ? "border-mio-border" : "border-dashed border-mio-border-strong"} ${styles.shell}`}
+        className={`holo-foil group relative overflow-hidden border bg-mio-surface-1 transition-colors duration-mio ${slot.currentBid ? "border-mio-border" : "border-dashed border-mio-border-strong"} ${styles.shell}`}
+        onPointerMove={(event) => {
+          const rect = event.currentTarget.getBoundingClientRect();
+          event.currentTarget.style.setProperty(
+            "--holo-x",
+            `${((event.clientX - rect.left) / rect.width) * 100}%`,
+          );
+          event.currentTarget.style.setProperty(
+            "--holo-y",
+            `${((event.clientY - rect.top) / rect.height) * 100}%`,
+          );
+        }}
       >
         <div className="absolute left-3 top-2.5 z-10 flex items-center gap-1.5">
           <span className="size-1 rounded-full bg-mio-ink-whisper" />
