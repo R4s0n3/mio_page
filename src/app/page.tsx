@@ -5,7 +5,6 @@ import ProjectsGrid from "./_components/projects-grid";
 import CreatorSection from "./_components/creator-section";
 import MerchCarousel from "./_components/merch-carousel";
 import SponsorSpot from "./_components/sponsor-spot";
-import TappenUpdate from "./_components/tappen-update";
 import HeroLogo from "./_components/hero-logo";
 import SectionHeading from "./_components/section-heading";
 import TechGrid from "./_components/tech-grid";
@@ -38,7 +37,6 @@ export default async function Home() {
             </p>
           </div>
         </section>
-        <TappenUpdate />
         <section
           id="projects"
           className="container flex scroll-mt-24 flex-col gap-8 px-4 py-8"

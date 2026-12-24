@@ -179,7 +179,7 @@ const tappenProject = {
   type: "PROJECT",
   image: "/assets/apps/tappen.png",
   content:
-    "Tappen is a fun social party game. Cards now flip in 3D with glossy skins, and a Home Edition QR code unlocks permanent premium.",
+    "Tappen is a fun social party game. Cards flip in 3D with glossy skins, and a Tappen Home QR code unlocks permanent premium.",
   status: "FEATURED",
 };
 

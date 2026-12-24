@@ -7,10 +7,8 @@ import {
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-import { isTappenProject, tappenCopy } from "@/content/tappen-update";
 import LoadingSpinner from "../_components/loading-spinner";
 import ProjectItem from "../_components/project-item";
-import { TappenActionLinks } from "../_components/tappen-update";
 import { api, type RouterOutputs } from "@/trpc/react";
 
 type Project = RouterOutputs["project"]["getAllPublic"][number];
@@ -56,7 +54,6 @@ export default function ProjectsPageView() {
             name={project.name}
             url={project.url}
             image={normalizeImage(project)}
-            badge={isTappenProject(project) ? tappenCopy.badge : undefined}
             isSelected={selectedProjectId === project.id}
             onSelect={() => handleSelectProject(project.id)}
           />
@@ -81,18 +78,11 @@ export default function ProjectsPageView() {
               <h2 className="font-headline text-4xl text-mio-ink">
                 {selectedProject.name}
               </h2>
-              {isTappenProject(selectedProject) ? (
-                <span className="rounded-full border border-mio-border-strong px-3 py-1 font-text text-[11px] uppercase tracking-wide text-mio-ink-muted">
-                  {tappenCopy.badge}
-                </span>
-              ) : null}
             </div>
             <p className="whitespace-pre-line font-text text-base leading-7 text-mio-ink-muted">
               {getProjectDescription(selectedProject)}
             </p>
-            {isTappenProject(selectedProject) ? (
-              <TappenActionLinks variant="text" />
-            ) : selectedProject.url ? (
+            {selectedProject.url ? (
               <Link
                 className="mt-2 inline-flex w-fit items-center gap-2 font-subhead text-lg uppercase tracking-wide text-mio-ink underline decoration-mio-border underline-offset-4 transition-colors duration-mio hover:text-mio-accent"
                 href={selectedProject.url}
